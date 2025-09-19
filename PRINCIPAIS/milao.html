@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milão - Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img { height: 40px; width: auto; transition: transform 0.3s ease; }
+        .logo:hover .logo-img { transform: rotate(15deg); }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; position: relative; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--accent); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .city-hero {
+            height: 70vh; min-height: 500px; position: relative; overflow: hidden; display: flex; align-items: flex-end; color: white;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1549887534-2f6b3c6be3c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1580&q=80');
+            background-size: cover; background-position: center; padding: 0 5% 4rem;
+        }
+
+        .city-hero-content { max-width: 1400px; margin: 0 auto; width: 100%; }
+        .city-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; }
+        .city-hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; }
+
+        .hero-stats { display: flex; gap: 2rem; margin-bottom: 2rem; }
+        .stat { display: flex; align-items: center; gap: 0.5rem; }
+        .stat i { color: var(--accent); font-size: 1.5rem; }
+
+        .btn { display: inline-block; background: var(--accent); color: var(--dark); padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-right: 1rem; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); background: #e69009; }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: white; color: var(--dark); }
+
+        .city-content { max-width: 1400px; margin: 0 auto; padding: 4rem 5%; }
+        .section-title { font-size: 2.2rem; margin-bottom: 2rem; color: var(--dark); position: relative; padding-bottom: 0.5rem; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; background: var(--accent); }
+
+        .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+        .overview-text { line-height: 1.8; }
+        .overview-text p { margin-bottom: 1.5rem; }
+
+        .highlight-box { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .highlight-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .highlight-item i { color: var(--primary); font-size: 1.5rem; }
+
+        .map-section { margin-bottom: 4rem; }
+        #city-map { height: 500px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 2rem; }
+        .map-info { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-top: 1.5rem; }
+        .map-info h3 { margin-bottom: 1rem; color: var(--dark); }
+        .attractions-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 1rem; }
+
+        .attraction-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem; background: var(--light); border-radius: 8px; transition: all 0.3s; cursor: pointer; }
+        .attraction-item:hover { background: var(--primary); color: white; }
+        .attraction-item i { color: var(--accent); }
+        .attraction-item:hover i { color: white; }
+
+        .attractions-section { margin-bottom: 4rem; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 2rem; }
+        .attraction-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .attraction-card:hover { transform: translateY(-10px); box-shadow: 0 15px 25px rgba(0,0,0,0.15); }
+        .attraction-img { width: 100%; height: 200px; object-fit: cover; }
+        .attraction-info { padding: 1.5rem; }
+        .attraction-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--dark); }
+        .attraction-info p { color: #6b7280; margin-bottom: 1rem; }
+
+        .itinerary-section { background: white; border-radius: 12px; padding: 2.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 4rem; }
+        .itinerary-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 2rem; margin-top: 2rem; }
+        .day-card { background: var(--light); border-radius: 8px; padding: 1.5rem; }
+        .day-card h4 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--dark); border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+        .day-activities { list-style-type: none; }
+        .day-activities li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; }
+        .day-activities li:before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; left: 0; }
+
+        .tips-section { margin-bottom: 4rem; }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 2rem; }
+        .tip-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .tip-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem; }
+
+        .newsletter { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1523906834658-4e24c4fbf0b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'); background-attachment: fixed; background-position: center; background-size: cover; color: white; padding: 5rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 4rem; }
+        .newsletter h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+        .newsletter p { max-width: 600px; margin: 0 auto 2rem; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; }
+        .newsletter-input { flex: 1; padding: 1rem; border: none; border-radius: 50px 0 0 50px; font-size: 1rem; }
+        .newsletter-btn { padding: 1rem 2rem; background: var(--accent); color: var(--dark); border: none; border-radius: 0 50px 50px 0; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .newsletter-btn:hover { background: #e69009; }
+
+        footer { background: var(--dark); color: white; padding: 4rem 5% 2rem; }
+        .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 3rem; }
+        .footer-logo { font-size: 1.8rem; font-weight: 700; color: white; margin-bottom: 1rem; display:flex; align-items:center; gap:0.5rem; }
+        .footer-logo i { color: var(--accent); }
+        .footer-about p { opacity: 0.8; margin-bottom: 1.5rem; }
+        .social-links { display:flex; gap:1rem; }
+        .social-links a { color: white; font-size: 1.2rem; }
+        .footer-links h3, .footer-contact h3 { font-size: 1.3rem; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; }
+        .footer-links h3::after, .footer-contact h3::after { content: ''; position: absolute; left:0; bottom:0; width:40px; height:3px; background: var(--accent); }
+
+        @media (max-width:768px) {
+            .navbar { flex-direction: column; gap: 1rem; }
+            .city-hero h1 { font-size: 2.5rem; }
+            .hero-stats { flex-direction: column; gap: 1rem; }
+            .overview-grid { grid-template-columns: 1fr; }
+            #city-map { height: 300px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-input { border-radius: 50px; margin-bottom: 0.5rem; }
+            .newsletter-btn { border-radius: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                ..
+            </a>
+            <div class="nav-links">
+                <a href="inicio20.html">Início</a>
+                <a href="inicio20.html#destinos">Destinos</a>
+                <a href="inicio20.html#roteiros">Roteiros</a>
+                <a href="inicio20.html#dicas">Dicas</a>
+                <a href="inicio20.html#sobre">Sobre</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="city-hero">
+        <div class="city-hero-content">
+            <h1>Milão</h1>
+            <p>Capital da moda e do design na Itália, mistura história imponente, arte refinada e vida urbana contemporânea.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span>~1.4 milhões de habitantes</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Lombardia, Itália</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span>Capital da Moda</span>
+                </div>
+            </div>
+            <a href="#mapa" class="btn">Ver Mapa Interativo</a>
+            <a href="#roteiro" class="btn btn-outline">Roteiro Recomendado</a>
+        </div>
+    </section>
+
+    <main class="city-content">
+        <section class="overview">
+            <h2 class="section-title">Sobre Milão</h2>
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>Milão é um centro financeiro e cultural que combina palácios e catedrais históricas com avenidas comerciais modernas e bairros vibrantes.</p>
+                    <p>A cidade é conhecida mundialmente por sua influência na moda, design e negócios, além de abrigar tesouros artísticos como a Catedral (Duomo) e a obra-prima de Leonardo da Vinci, "A Última Ceia".</p>
+                    <p>Milão oferece também excelentes opções gastronômicas, vida noturna e fácil acesso às regiões vinícolas e aos lagos do norte da Itália.</p>
+                </div>
+                <div class="highlight-box">
+                    <h3>Destaques de Milão</h3>
+                    <div class="highlight-item">
+                        <i class="fas fa-chess-rook"></i>
+                        <div>
+                            <h4>Duomo de Milão</h4>
+                            <p>Uma das maiores catedrais góticas do mundo, com uma vista espetacular do terraço.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div>
+                            <h4>Compras de Luxo</h4>
+                            <p>Quadrilatero della Moda e galerias históricas para compras sofisticadas.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-theater-masks"></i>
+                        <div>
+                            <h4>Teatro alla Scala</h4>
+                            <p>Um dos teatros de ópera mais renomados do mundo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mapa" class="map-section">
+            <h2 class="section-title">Mapa de Milão</h2>
+            <div id="city-map"></div>
+            <div class="map-info">
+                <h3>Principais Atrações no Mapa</h3>
+                <div class="attractions-list">
+                    <div class="attraction-item" data-lat="45.464211" data-lng="9.191383" data-id="duomo">
+                        <i class="fas fa-church"></i>
+                        <span>Duomo di Milano</span>
+                    </div>
+                    <div class="attraction-item" data-lat="45.464285" data-lng="9.191052" data-id="galleria">
+                        <i class="fas fa-store"></i>
+                        <span>Galleria Vittorio Emanuele II</span>
+                    </div>
+                    <div class="attraction-item" data-lat="45.470932" data-lng="9.179692" data-id="castello">
+                        <i class="fas fa-landmark"></i>
+                        <span>Castello Sforzesco</span>
+                    </div>
+                    <div class="attraction-item" data-lat="45.465421" data-lng="9.171015" data-id="ultima-ceia">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Santa Maria delle Grazie (A Última Ceia)</span>
+                    </div>
+                    <div class="attraction-item" data-lat="45.450680" data-lng="9.170480" data-id="navigli">
+                        <i class="fas fa-water"></i>
+                        <span>Navigli (Canais)</span>
+                    </div>
+                    <div class="attraction-item" data-lat="45.467982" data-lng="9.189141" data-id="scala">
+                        <i class="fas fa-theater-masks"></i>
+                        <span>Teatro alla Scala</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="attractions-section">
+            <h2 class="section-title">Principais Pontos Turísticos</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1549887534-2f6b3c6be3c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Duomo di Milano" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Duomo di Milano</h3>
+                        <p>Catedral gótica monumental no coração da cidade. Suba ao terraço para vistas panorâmicas.</p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-clock"></i> 1-2 horas</span>
+                            <span><i class="fas fa-euro-sign"></i> €5-15</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Galleria Vittorio Emanuele II" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Galleria Vittorio Emanuele II</h3>
+                        <p>Galeria histórica com lojas de luxo, cafés elegantes e arquitetura do século XIX.</p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-clock"></i> 30-60 min</span>
+                            <span>Grátis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1544465544-2f3b1a4aa1f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Navigli" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Navigli</h3>
+                        <p>Bairro dos canais famoso por bares, restaurantes e vida noturna animada.</p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-clock"></i> Variável</span>
+                            <span>Grátis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roteiro" class="itinerary-section">
+            <h2 class="section-title">Roteiro de 3 Dias em Milão</h2>
+            <div class="itinerary-days">
+                <div class="day-card">
+                    <h4>Dia 1: Centro Histórico</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Duomo e terraços</li>
+                        <li>Tarde: Galleria Vittorio Emanuele II e Piazza del Duomo</li>
+                        <li>Noite: Aperitivo em Brera</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Dia 2: Arte e Cultura</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Santa Maria delle Grazie (reservar ingresso para A Última Ceia)</li>
+                        <li>Tarde: Castello Sforzesco e Parco Sempione</li>
+                        <li>Noite: Ópera ou espetáculo na La Scala (se houver)</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Dia 3: Experiências Locais</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Passeio pelo distrito de moda (Quadrilatero)</li>
+                        <li>Tarde: Museu del Novecento ou compras</li>
+                        <li>Noite: Jantar e passeio pelos Navigli</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="tips-section">
+            <h2 class="section-title">Dicas para Visitar Milão</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <h4>Reserve com Antecedência</h4>
+                    <p>Ingressos para A Última Ceia esgotam rápido — reserve semanas antes.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-train"></i></div>
+                    <h4>Economize com Transporte</h4>
+                    <p>Compre bilhetes de transporte público válidos por 24/48 horas para aventuras urbanas.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-utensils"></i></div>
+                    <h4>Experimente a Cozinha Local</h4>
+                    <p>Prove risotto alla milanese e pratos lombardos autênticos em trattorias locais.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon"><i class="fas fa-sun"></i></div>
+                    <h4>Melhor Época</h4>
+                    <p>Primavera e início do outono oferecem clima agradável e menos turistas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Planeje sua Viagem para Milão</h2>
+            <p>Inscreva-se para receber roteiros exclusivos, dicas de moda e ofertas especiais para Milão.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Receber Guia</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo"><i class="fas fa-globe-europe"></i> Global Voyage</div>
+                <p>Sua jornada pelos destinos mais incríveis do mundo começa aqui. Descubra experiências únicas com nossos roteiros exclusivos.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Destinos Populares</h3>
+                <ul>
+                    <li><a href="roma.html">Roma, Itália</a></li>
+                    <li><a href="florenca.html">Florença, Itália</a></li>
+                    <li><a href="paris.html">Paris, França</a></li>
+                    <li><a href="barcelona.html">Barcelona, Espanha</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="inicio20.html">Início</a></li>
+                    <li><a href="inicio20.html#destinos">Destinos</a></li>
+                    <li><a href="inicio20.html#dicas">Dicas de Viagem</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Fale Conosco</h3>
+                <p><i class="fas fa-envelope"></i> contato@globalvoyage.com</p>
+                <p><i class="fas fa-phone"></i> +55 (11) 99999-9999</p>
+                <p><i class="fas fa-map-marker-alt"></i> São Paulo, Brasil</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Global Voyage. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inicializar o mapa de Milão
+        const map = L.map('city-map').setView([45.4642, 9.19], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        const attractions = {
+            'duomo': { lat: 45.464211, lng: 9.191383, name: 'Duomo di Milano', description: 'Catedral gótica monumental no coração da cidade.' },
+            'galleria': { lat: 45.464285, lng: 9.191052, name: 'Galleria Vittorio Emanuele II', description: 'Galeria histórica com lojas de luxo.' },
+            'castello': { lat: 45.470932, lng: 9.179692, name: 'Castello Sforzesco', description: 'Fortaleza e museus junto ao Parco Sempione.' },
+            'ultima-ceia': { lat: 45.465421, lng: 9.171015, name: 'Santa Maria delle Grazie', description: 'Local da famosa pintura "A Última Ceia" de Leonardo da Vinci.' },
+            'navigli': { lat: 45.450680, lng: 9.170480, name: 'Navigli', description: 'Área de canais conhecida por bares e restaurantes.' },
+            'scala': { lat: 45.467982, lng: 9.189141, name: 'Teatro alla Scala', description: 'Um dos teatros de ópera mais renomados do mundo.' }
+        };
+
+        // Guardar marcadores para abrir os popups ao clicar na lista
+        const markers = {};
+        for (const id in attractions) {
+            const a = attractions[id];
+            const m = L.marker([a.lat, a.lng]).addTo(map);
+            m.bindPopup(`<strong>${a.name}</strong><br>${a.description}`);
+            markers[id] = m;
+        }
+
+        // Eventos para itens da lista
+        document.querySelectorAll('.attraction-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const a = attractions[id];
+                map.setView([a.lat, a.lng], 16);
+                markers[id].openPopup();
+
+                // estilo visual simples
+                document.querySelectorAll('.attraction-item').forEach(i => { i.style.background = ''; i.style.color = ''; });
+                this.style.background = 'var(--primary)';
+                this.style.color = 'white';
+            });
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores dicas para Milão no email ${email}`);
+                this.reset();
+            });
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
+        

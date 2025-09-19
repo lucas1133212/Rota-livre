@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Voyage | 20 Destinos Incríveis</title>
+    <link rel="stylesheet" href="fu">
+    <style>
+        :root {
+            --primary: #2563eb;       /* Azul vibrante */
+            --secondary: #1e40af;     /* Azul escuro */
+            --accent: #f59e0b;        /* Laranja dourado */
+            --dark: #1f2937;          /* Cinza escuro */
+            --light: #f9fafb;         /* Fundo claro */
+            --text: #374151;          /* Texto principal */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 🎯 Header Moderno */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* 🌟 Hero Section (Fullscreen com Imagem de Fundo) */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: #e69009;
+        }
+
+        /* 🗺️ Seção de Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: #e5e7eb;
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 🌍 Grid de Países (Cartões Interativos) */
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .country-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .country-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .country-info {
+            padding: 1.5rem;
+        }
+
+        .country-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .country-info p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .country-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .rating {
+            color: var(--accent);
+        }
+
+        /* 🏆 Seção de Destaques */
+        .featured {
+            background: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ✈️ Newsletter (Com Efeito de Fundo Parallax) */
+        .newsletter {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('fundoss.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #e69009;
+        }
+
+        /* 🏁 Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* 📱 Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🚀 Header com Logo PNG -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                ..
+            </a>
+            <div class="nav-links">
+                <a href="inicio20.html  " class="active">Início</a>
+                <a href="#destinos">Destinos</a>
+                <a href="sobrenos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 🌟 Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore 20 Destinos Incríveis</h1>
+            <p>Descubra culturas, paisagens e experiências únicas ao redor do mundo com nossos roteiros exclusivos.</p>
+            <a href="#destinos" class="btn">Explorar Agora</a>
+        </div>
+    </section>
+
+    <!-- 🗺️ Seção de Destinos -->   
+    <section id="destinos" class="featured">
+        <h2 class="section-title">Nossos 20 Destinos Exclusivos</h2>
+        
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="europa">Europa</button>
+            <button class="filter-btn" data-filter="asia">Ásia</button>
+            <button class="filter-btn" data-filter="americas">Américas</button>
+            <button class="filter-btn" data-filter="africa">África</button>
+            <button class="filter-btn" data-filter="oceania">Oceania</button>
+        </div>
+        
+        <!-- Grid de Países - Todos como Links -->
+        <div class="countries-grid">
+            <!-- Itália -->
+            <a href="italia.html" class="country-card" data-category="europa">
+                <img src="https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1631&q=80" alt="Itália" class="country-img">
+                <div class="country-info">
+                    <h3>Itália</h3>
+                    <p>Arte, história e gastronomia em um dos países mais românticos do mundo.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,099</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Tailândia -->
+            <a href="tailandia.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Tailândia" class="country-img">
+                <div class="country-info">
+                    <h3>Tailândia</h3>
+                    <p>Praias paradisíacas, templos dourados e cultura vibrante.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,199</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Canadá -->
+            <a href="canada.html" class="country-card" data-category="americas">
+                <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Canadá" class="country-img">
+                <div class="country-info">
+                    <h3>Canadá</h3>
+                    <p>Natureza espetacular e cidades cosmopolitas.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,499</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- África do Sul -->
+            <a href="africa-do-sul.html" class="country-card" data-category="africa">
+                <img src="https://images.unsplash.com/photo-1523800503107-5bc3ba2a6f81?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1480&q=80" alt="África do Sul" class="country-img">
+                <div class="country-info">
+                    <h3>África do Sul</h3>
+                    <p>Safaris incríveis e paisagens deslumbrantes.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,399</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Austrália -->
+            <a href="australia.html" class="country-card" data-category="oceania">
+                <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Austrália" class="country-img">
+                <div class="country-info">
+                    <h3>Austrália</h3>
+                    <p>Diversidade natural e vida urbana sofisticada.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,799</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- França -->
+            <a href="franca.html" class="country-card" data-category="europa">
+                <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="França" class="country-img">
+                <div class="country-info">
+                    <h3>França</h3>
+                    <p>Elegância, cultura e paisagens deslumbrantes.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,199</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Japão -->
+            <a href="japao.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1153&q=80" alt="Japão" class="country-img">
+                <div class="country-info">
+                    <h3>Japão</h3>
+                    <p>Tradição e modernidade em perfeita harmonia.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,599</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Argentina -->
+            <a href="argentina.html" class="country-card" data-category="americas">
+                <img src="https://images.unsplash.com/photo-1513924232629-2a3a2507d0a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Argentina" class="country-img">
+                <div class="country-info">
+                    <h3>Argentina</h3>
+                    <p>Paixão pelo tango, vinhos e paisagens andinas.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,099</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Marrocos -->
+            <a href="marrocos.html" class="country-card" data-category="africa">
+                <img src="https://images.unsplash.com/photo-1518544866330-95a329062e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Marrocos" class="country-img">
+                <div class="country-info">
+                    <h3>Marrocos</h3>
+                    <p>Mistura fascinante de culturas árabe, africana и europeia.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €899</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Nova Zelândia -->
+            <a href="nova-zelandia.html" class="country-card" data-category="oceania">
+                <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Nova Zelândia" class="country-img">
+                <div class="country-info">
+                    <h3>Nova Zelândia</h3>
+                    <p>Aventura e natureza em estado puro.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,899</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Espanha -->
+            <a href="espanha.html" class="country-card" data-category="europa">
+                <img src="https://images.unsplash.com/photo-1520967824495-b529aeba26df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Espanha" class="country-img">
+                <div class="country-info">
+                    <h3>Espanha</h3>
+                    <p>Sol, praias, arquitetura e gastronomia inigualáveis.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €899</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Índia -->
+            <a href="india.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Índia" class="country-img">
+                <div class="country-info">
+                    <h3>Índia</h3>
+                    <p>Uma explosão de cores, sabores e espiritualidade.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €999</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- México -->
+            <a href="mexico.html" class="country-card" data-category="americas">
+                <img src="https://images.unsplash.com/photo-1518631732195-0a8b3485f0e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="México" class="country-img">
+                <div class="country-info">
+                    <h3>México</h3>
+                    <p>Cultura maia, praias paradisíacas e gastronomia rica.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,099</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Egito -->
+            <a href="egito.html" class="country-card" data-category="africa">
+                <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Egito" class="country-img">
+                <div class="country-info">
+                    <h3>Egito</h3>
+                    <p>Mistérios dos faraós e belezas do Nilo.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €999</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Indonésia -->
+            <a href="indonesia.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80" alt="Indonésia" class="country-img">
+                <div class="country-info">
+                    <h3>Indonésia</h3>
+                    <p>Paraíso tropical com cultura fascinante.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,299</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Grécia -->
+            <a href="grecia.html" class="country-card" data-category="europa">
+                <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Grécia" class="country-img">
+                <div class="country-info">
+                    <h3>Grécia</h3>
+                    <p>Ilhas deslumbrantes e berço da civilização ocidental.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,099</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Vietnã -->
+            <a href="vietna.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1528123778682-0a8e0c04f956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Vietnã" class="country-img">
+                <div class="country-info">
+                    <h3>Vietnã</h3>
+                    <p>Belezas naturais e cultura fascinante.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,099</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Peru -->
+            <a href="peru.html" class="country-card" data-category="americas">
+                <img src="https://images.unsplash.com/photo-1526397751294-331021109fbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Peru" class="country-img">
+                <div class="country-info">
+                    <h3>Peru</h3>
+                    <p>Mistérios de Machu Picchu e sabores únicos.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,199</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Quênia -->
+            <a href="quenia.html" class="country-card" data-category="africa">
+                <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Quênia" class="country-img">
+                <div class="country-info">
+                    <h3>Quênia</h3>
+                    <p>Safaris emocionantes e paisagens incríveis.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,399</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Noruega -->
+            <a href="noruega.html" class="country-card" data-category="europa">
+                <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Noruega" class="country-img">
+                <div class="country-info">
+                    <h3>Noruega</h3>
+                    <p>Fiordes deslumbrantes e aurora boreal.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,599</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Maldivas -->
+            <a href="maldivas.html" class="country-card" data-category="asia">
+                <img src="https://images.unsplash.com/photo-1573995769656-6d6fde4318c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Maldivas" class="country-img">
+                <div class="country-info">
+                    <h3>Maldivas</h3>
+                    <p>Paraíso tropical com águas cristalinas.</p>
+                    <div class="country-meta">
+                        <span class="price">A partir de €1,899</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ✈️ Newsletter -->
+    <section class="newsletter">
+        <h2>Pronto para sua próxima aventura?</h2>
+        <p>Assine nossa newsletter e receba ofertas exclusivas diretamente no seu e-mail.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+            <button type="submit" class="newsletter-btn">Inscrever-se</button>
+        </form>
+    </section>
+
+    <!-- 🏁 Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe"></i> Global Voyage
+                </div>
+                <p>Especialistas em criar experiências de viagem inesquecíveis em 20 destinos ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#blog">Sobre nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> +351 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> rotalivre@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Good Voyage. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // 🎯 Filtros de Países
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove classe 'active' de todos os botões
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Adiciona classe 'active' ao botão clicado
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const cards = document.querySelectorAll('.country-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 📧 Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores ofertas para ${email}`);
+                this.reset();
+            });
+        }
+        
+        // 🏔️ Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

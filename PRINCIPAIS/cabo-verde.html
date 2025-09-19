@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabo Verde - Viagens PALOP</title>
+    <style>
+        :root {
+            --primary-color: #08a78d;
+            --secondary-color: #006b5f;
+            --accent-color: #f8c537;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 70px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://media.iatiseguros.pt/wp-content/uploads/sites/2/2019/08/praia-santa-maria-ilha-sal.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        /* Flight Section */
+        .flight-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .flight-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .flight-card {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+        
+        .flight-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .flight-card p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card i {
+            width: 25px;
+            color: var(--primary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-tap {
+            background: #ff0000;
+        }
+        
+        .btn-tap:hover {
+            background: #cc0000;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Hotels Section */
+        .hotels-section {
+            margin-bottom: 50px;
+        }
+        
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .hotel-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .hotel-content {
+            padding: 20px;
+        }
+        
+        .hotel-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-stars {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .hotel-features {
+            margin-bottom: 15px;
+        }
+        
+        .hotel-features span {
+            display: inline-block;
+            background: var(--light-bg);
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin-bottom: 30px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="inicio11.html">
+                <img src="logo.png" alt="Viagens PALOP" class="logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="inicio11.html">Início</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Cabo Verde</h1>
+            <p>Um arquipélago de praias paradisíacas e cultura vibrante</p>
+            <a href="#voos" class="btn">Ver Voos</a>
+            <a href="roteiro_caboverde.html" class="btn">Roterizar</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Flight Section -->
+        <section id="voos" class="flight-section">
+            <h2 class="section-title">Voos para Cabo Verde</h2>
+            <div class="flight-info">
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> TAP Air Portugal</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~4h de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: Diário</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €300-€500</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Direto para Sal e Praia</p>
+                    <div class="btn-container">
+                        <a href="https://www.flytap.com/pt-pt/" class="btn btn-tap" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Reservar na TAP
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> Cabo Verde Airlines</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~4h30 de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 5x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €250-€450</p>
+                    <p><i class="fas fa-info-circle"></i> Voos para todas as ilhas</p>
+                    <div class="btn-container">
+                        <a href="https://www.caboverdeairlines.com/" class="btn" target="_blank" style="background-color: #0033a0;">
+                            <i class="fas fa-external-link-alt"></i> Reservar
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> Binter Canarias</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~2h das Canárias</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 3x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €150-€300</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões via Canárias</p>
+                    <div class="btn-container">
+                        <a href="https://www.binter.pt/" class="btn" target="_blank" style="background-color: #00a0e0;">
+                            <i class="fas fa-external-link-alt"></i> Reservar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flight-card" style="max-width: 800px; margin: 0 auto;">
+                <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+                <p><strong>Documentação necessária:</strong> Passaporte válido (mínimo 6 meses), visto não necessário para estadias até 30 dias.</p>
+                <p><strong>Melhor época para visitar:</strong> Novembro a Junho (menos chuvas e temperaturas agradáveis).</p>
+                <p><strong>Fuso horário:</strong> GMT-1 (1 hora atrasado em relação a Lisboa).</p>
+            </div>
+        </section>
+
+        <!-- Hotels Section -->
+        <section class="hotels-section">
+            <h2 class="section-title">MELHORES HOTEIS EM QUE PODES FICAR</h2>
+            <div class="hotel-grid">
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Riu Funana" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Riu Funana</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Resort all-inclusive na praia de Santa Maria, ilha do Sal, com piscinas, spa e animação.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-utensils"></i> All Inclusive</span>
+                            <span><i class="fas fa-swimming-pool"></i> 3 Piscinas</span>
+                            <span><i class="fas fa-umbrella-beach"></i> Praia</span>
+                        </div>
+                        <p class="hotel-price">€120-€250/noite</p>
+                        <a href="https://www.riu.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Oásis Atlântico" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Oásis Atlântico Praiamar</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Hotel de luxo na Praia, ilha de Santiago, com vista para o mar e centro de convenções.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-swimming-pool"></i> Piscina</span>
+                            <span><i class="fas fa-spa"></i> Spa</span>
+                        </div>
+                        <p class="hotel-price">€150-€300/noite</p>
+                        <a href="https://www.oasisatlantico.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Morabeza Hotel" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Morabeza</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Hotel charmoso na ilha da Boa Vista, com praia privativa e decoração local.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-umbrella-beach"></i> Praia</span>
+                            <span><i class="fas fa-utensils"></i> Restaurante</span>
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                        </div>
+                        <p class="hotel-price">€100-€200/noite</p>
+                        <a href="https://www.hotelmorabeza.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2 class="section-title">Informações Úteis</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Pontos Turísticos</h3>
+                    <ul>
+                        <li><strong>Praia de Santa Maria:</strong> Areias brancas e águas cristalinas no Sal</li>
+                        <li><strong>Vila do Tarrafal:</strong> Praias e pescadores tradicionais em Santiago</li>
+                        <li><strong>Monte Verde:</strong> Vista panorâmica da ilha de São Vicente</li>
+                        <li><strong>Salinas de Pedra de Lume:</strong> Flutuação em águas salgadas</li>
+                        <li><strong>Mindelo:</strong> Capital cultural com vida noturna vibrante</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-utensils"></i> Gastronomia</h3>
+                    <ul>
+                        <li><strong>Cachupa:</strong> Prato nacional de milho, feijão e carne</li>
+                        <li><strong>Lagostada:</strong> Lagosta grelhada com molhos locais</li>
+                        <li><strong>Grogue:</strong> Aguardente de cana-de-açúcar tradicional</li>
+                        <li><strong>Pastel com diablo dentro:</strong> Pastel recheado com atum e molho picante</li>
+                        <li><strong>Queijo de cabra:</strong> Especialidade da ilha do Fogo</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Dicas de Viagem</h3>
+                    <ul>
+                        <li>Moeda: Escudo cabo-verdiano (CVE), mas Euros são aceitos</li>
+                        <li>Idioma: Português (oficial) e crioulo cabo-verdiano</li>
+                        <li>Tomadas: Tipo C e F (220V)</li>
+                        <li>Segurança: País muito seguro para turistas</li>
+                        <li>Transporte: Aluguel de carro ou táxis entre ilhas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-title">Galeria de Cabo Verde</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1602088113235-229c17ba6c3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Praia" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Paisagem" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80" alt="Cultura" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Natureza" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Arquitetura" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470114716159-e389f8712fda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Vida Marinha" class="gallery-img">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="inicio11.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="contato.html">Contato</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 Viagens PALOP</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

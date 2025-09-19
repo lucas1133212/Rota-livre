@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guiné-Bissau - Viagens PALOP</title>
+    <style>
+        :root {
+            --primary-color: #08a78d;
+            --secondary-color: #006b5f;
+            --accent-color: #f8c537;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 70px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1584967380789-2e863a9f1d3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Flight Section */
+        .flight-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .flight-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .flight-card {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+        
+        .flight-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .flight-card p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card i {
+            width: 25px;
+            color: var(--primary-color);
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Hotels Section */
+        .hotels-section {
+            margin-bottom: 50px;
+        }
+        
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .hotel-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .hotel-content {
+            padding: 20px;
+        }
+        
+        .hotel-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-stars {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .hotel-features {
+            margin-bottom: 15px;
+        }
+        
+        .hotel-features span {
+            display: inline-block;
+            background: var(--light-bg);
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin-bottom: 30px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 10px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .flight-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flight-card {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="inicio11.html">
+                <img src="https://via.placeholder.com/200x70/08a78d/ffffff?text=Viagens+PALOP" alt="Viagens PALOP" class="logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="inicio11.html">Início</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Guiné-Bissau</h1>
+            <p>Descubra as ilhas encantadoras e a cultura vibrante do país</p>
+            <a href="#voos" class="btn">Ver Voos</a>
+            <a href="roteiro_guinebissau.html" class="btn">Roterizar</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Flight Section -->
+        <section id="voos" class="flight-section">
+            <h2 class="section-title">Voos para Guiné-Bissau</h2>
+            <div class="flight-info">
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> TAP Air Portugal</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~5h de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 3x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €400-€650</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Direto de Lisboa</p>
+                    <div class="btn-container">
+                        <a href="https://www.flytap.com/pt-pt/" class="btn" target="_blank" style="background-color: #ff0000;">
+                            <i class="fas fa-external-link-alt"></i> Reservar na TAP
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> Royal Air Maroc</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~7h de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 2x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €350-€550</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Via Casablanca</p>
+                    <div class="btn-container">
+                        <a href="https://www.royalairmaroc.com/" class="btn" target="_blank" style="background-color: #c60c30;">
+                            <i class="fas fa-external-link-alt"></i> Reservar na RAM
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> ASKY Airlines</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~4h de Dakar</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 4x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €200-€350</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Via Lomé</p>
+                    <div class="btn-container">
+                        <a href="https://www.flyasky.com/" class="btn" target="_blank" style="background-color: #0033a0;">
+                            <i class="fas fa-external-link-alt"></i> Reservar na ASKY
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flight-card" style="max-width: 800px; margin: 0 auto;">
+                <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+                <p><strong>Documentação necessária:</strong> Passaporte válido (mínimo 6 meses), visto de turista (pode ser obtido na chegada), certificado internacional de vacinação contra febre amarela.</p>
+                <p><strong>Melhor época para visitar:</strong> Novembro a Maio (estação seca com temperaturas mais amenas).</p>
+                <p><strong>Fuso horário:</strong> GMT (mesmo que Lisboa no inverno, -1h no verão).</p>
+            </div>
+        </section>
+
+        <!-- Hotels Section -->
+        <section class="hotels-section">
+            <h2 class="section-title">MELHORES HOTEIS EM QUE PODES FICAR</h2>
+            <div class="hotel-grid">
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Azalai" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Azalai 24 de Setembro</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Localizado no centro de Bissau, oferece conforto moderno e fácil acesso aos principais pontos da cidade.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-swimming-pool"></i> Piscina</span>
+                            <span><i class="fas fa-utensils"></i> Restaurante</span>
+                            <span><i class="fas fa-spa"></i> Spa</span>
+                        </div>
+                        <p class="hotel-price">€80-€150/noite</p>
+                        <a href="https://www.azalaihotels.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Lodge Ponta Anchaca" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Lodge Ponta Anchaca</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>À beira-mar no Arquipélago dos Bijagós, oferece bungalows rústicos e experiências de ecoturismo.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-umbrella-beach"></i> Praia</span>
+                            <span><i class="fas fa-water"></i> Oceano</span>
+                            <span><i class="fas fa-leaf"></i> Ecológico</span>
+                            <span><i class="fas fa-hiking"></i> Trilhas</span>
+                        </div>
+                        <p class="hotel-price">€60-€120/noite</p>
+                        <a href="https://www.pontaanchaca.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Malaika" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Malaika</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>Confortável hotel em Bissau com piscina, restaurante e fácil acesso ao centro da cidade.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-swimming-pool"></i> Piscina</span>
+                            <span><i class="fas fa-utensils"></i> Restaurante</span>
+                            <span><i class="fas fa-parking"></i> Estacionamento</span>
+                        </div>
+                        <p class="hotel-price">€50-€100/noite</p>
+                        <a href="https://www.hotelmalaikagb.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2 class="section-title">Informações Úteis</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Pontos Turísticos</h3>
+                    <ul>
+                        <li><strong>Arquipélago dos Bijagós:</strong> 88 ilhas com praias paradisíacas e biodiversidade única</li>
+                        <li><strong>Bissau Velho:</strong> Centro histórico com arquitetura colonial</li>
+                        <li><strong>Parque Natural de Cantanhez:</strong> Floresta tropical com chimpanzés</li>
+                        <li><strong>Ilha de Bubaque:</strong> Centro do arquipélago com praias de areia branca</li>
+                        <li><strong>Fortaleza d'Amura:</strong> Sede militar com importância histórica</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-utensils"></i> Gastronomia</h3>
+                    <ul>
+                        <li><strong>Jollof Rice:</strong> Arroz cozido com molho de tomate e especiarias</li>
+                        <li><strong>Caldo de Mancarra:</strong> Sopa de amendoim com carne ou peixe</li>
+                        <li><strong>Frutos do Mar:</strong> Lagostas, camarões e peixes frescos</li>
+                        <li><strong>Cachupa Guineense:</strong> Versão local do prato cabo-verdiano</li>
+                        <li><strong>Sumo de Caju:</strong> Refrescante bebida local</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Dicas de Viagem</h3>
+                    <ul>
+                        <li>Moeda: Franco CFA (XOF), mas Euros são aceitos em muitos lugares</li>
+                        <li>Idioma: Português (oficial) e crioulo guineense</li>
+                        <li>Tomadas: Tipo C (220V)</li>
+                        <li>Segurança: Evite áreas isoladas à noite em Bissau</li>
+                        <li>Transporte: Aluguel de carro com motorista recomendado</li>
+                        <li>Saúde: Profilaxia contra malária é recomendada</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-title">Galeria da Guiné-Bissau</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584967380789-2e863a9f1d3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Bissau" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Arquipélago dos Bijagós" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80" alt="Praias" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mercados" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Cultura" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470114716159-e389f8712fda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Natureza" class="gallery-img">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="inicio11.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="contato.html">Contato</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 Viagens PALOP</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

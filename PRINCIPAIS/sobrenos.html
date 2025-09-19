@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós | Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;       /* Azul vibrante */
+            --secondary: #1e40af;     /* Azul escuro */
+            --accent: #f59e0b;        /* Laranja dourado */
+            --dark: #1f2937;          /* Cinza escuro */
+            --light: #f9fafb;         /* Fundo claro */
+            --text: #374151;          /* Texto principal */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 🎯 Header Moderno */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* 🌟 Hero Section (Sobre Nós) */
+        .about-hero {
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* 📖 Seção Conteúdo */
+        .about-content {
+            padding: 5rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-text {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* 🎯 O Que Fazemos */
+        .what-we-do {
+            background: var(--light);
+            padding: 4rem 5%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: #6b7280;
+        }
+
+        /* 📊 Por que nos escolher */
+        .why-choose {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reason {
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            background: var(--light);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .reason h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .reason p {
+            color: #6b7280;
+        }
+
+        /* 📝 Projeto Acadêmico */
+        .academic {
+            background: var(--light);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .academic-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .academic-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* 🏁 Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* 📱 Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-hero {
+                height: 40vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🚀 Header com Logo -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                Global Voyage
+            </a>
+            <div class="nav-links">
+                <a href="inicio20.html">Início</a>
+                <a href="inicio20.html#destinos">Destinos</a>
+                <a href="sobrenos.html" class="active">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 🌟 Hero Section Sobre Nós -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>Sobre o Global Voyage</h1>
+            <p>Seu guia completo para planejar viagens inesquecíveis ao redor do mundo</p>
+        </div>
+    </section>
+
+    <!-- 📖 Sobre o Projeto -->
+    <section class="about-content">
+        <h2 class="section-title">O Que É o Global Voyage?</h2>
+        <div class="about-text">
+            <p>O Global Voyage é um projeto desenvolvido como parte da Prova de Aptidão Profissional (PAP) com o objetivo de ajudar viajantes a planejar suas aventuras ao redor do mundo.</p>
+            
+            <p>Nossa plataforma oferece informações detalhadas sobre 20 destinos incríveis, com roteiros personalizados, dicas de viagem, informações sobre cultura, gastronomia e muito mais.</p>
+            
+            <p>Acreditamos que viajar é uma das experiências mais enriquecedoras da vida, e queremos tornar o planejamento dessa jornada tão simples e emocionante quanto a própria viagem.</p>
+            
+            <p>Embora sejamos um projeto académico, nos esforçamos para fornecer informações úteis e atualizadas para todos os amantes de viagens que desejam explorar novos destinos com confiança.</p>
+        </div>
+    </section>
+
+    <!-- 🎯 O Que Fazemos -->
+    <section class="what-we-do">
+        <h2 class="section-title">O Que Oferecemos</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h3>Roteiros Personalizados</h3>
+                <p>Planos de viagem detalhados para ajudar você a aproveitar ao máximo cada destino.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h3>Informações Detalhadas</h3>
+                <p>Dados completos sobre cada país, incluindo cultura, vistos, moeda e custos.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3>Guias de Destino</h3>
+                <p>Descubra as melhores atrações, restaurantes e experiências em cada local.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📊 Por que nos escolher -->
+    <section class="why-choose">
+        <h2 class="section-title">Por Que Usar o Global Voyage?</h2>
+        <div class="reasons">
+            <div class="reason">
+                <h3>Informação Centralizada</h3>
+                <p>Todas as informações que você precisa para planejar sua viagem em um único lugar.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>Fácil de Usar</h3>
+                <p>Interface intuitiva que permite encontrar rapidamente o que você precisa.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>Destinos Diversos</h3>
+                <p>20 países cuidadosamente selecionados para atender a diferentes tipos de viajantes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📝 Projeto Acadêmico -->
+    <section class="academic">
+        <h2 class="section-title">Sobre o Projeto Acadêmico</h2>
+        <div class="academic-content">
+            <p>Este website foi desenvolvido como parte da Prova de Aptidão Profissional (PAP), um projeto que demonstra as competências adquiridas ao longo do curso.</p>
+            
+            <p>O objetivo é criar uma plataforma útil para viajantes, combinando conhecimentos técnicos de desenvolvimento web com pesquisa sobre destinos turísticos.</p>
+            
+            <p>Embora seja um projeto académico, o Global Voyage foi construído com seriedade e dedicação, visando oferecer uma experiência genuinamente útil para quem planeja viagens.</p>
+        </div>
+    </section>
+
+    <!-- 🏁 Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas"></i>
+                    Global Voyage
+                </div>
+                <p>Seu guia completo para planejar viagens inesquecíveis ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="inicio20.html">Início</a></li>
+                    <li><a href="inicio20.html#destinos">Destinos</a></li>
+                    <li><a href="sobrenos.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contactos</h3>
+                <p><i class="fas fa-envelope"></i> rotalivre@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Global Voyage - Projeto Acadêmico PAP. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

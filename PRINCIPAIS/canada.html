@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canadá - Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #dc143c;
+            --secondary: #8b0000;
+            --accent: #ffd700;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* Hero Section para o Canadá */
+        .country-hero {
+            height: 70vh;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1503614472-8c93d56e92ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1711&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 5% 4rem;
+        }
+
+        .country-hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .country-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .country-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-right: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: #e6b800;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Conteúdo Principal */
+        .country-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .overview-text {
+            line-height: 1.8;
+        }
+
+        .overview-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Seção de Voos */
+        .flights-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .flights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .flight-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .flight-airline {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .flight-airline img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .flight-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* Seção de Cidades */
+        .cities-section {
+            margin-bottom: 4rem;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .city-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .city-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .city-info {
+            padding: 1.5rem;
+        }
+
+        .city-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .city-info p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .city-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-city-btn {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #e6b800;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .country-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                
+            </a>
+            <div class="nav-links">
+                <a href="inicio20.html">Início</a>
+                <a href="#destinos">Destinos</a>
+                <a href="blog.html">Blog</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="country-hero">
+        <div class="country-hero-content">
+            <h1>Canadá</h1>
+            <p>Descubra as vastas paisagens naturais, cidades vibrantes e a cultura acolhedora do segundo maior país do mundo.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span>38 milhões de habitantes</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-language"></i>
+                    <span>Idiomas: Inglês e Francês</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Moeda: Dólar Canadense (CAD)</span>
+                </div>
+            </div>
+            
+            <div>
+                <a href="#voos" class="btn">Ver Melhores Voos</a>
+                <a href="#cidades" class="btn btn-outline">Explorar Cidades</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="country-content">
+        <!-- Visão Geral -->
+        <section>
+            <h2 class="section-title">Sobre o Canadá</h2>
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>O Canadá é um país norte-americano que se estende desde os EUA, no sul, até o Círculo Polar Ártico, no norte. Suas grandes cidades incluem Toronto, Vancouver, Montreal, Quebec e Ottawa, a capital. Abriga vastas paisagens naturais, incluindo as Montanhas Rochosas, milhares de lagos e a impressionante Aurora Boreal.</p>
+                    <p>Conhecido por sua diversidade cultural, qualidade de vida e belezas naturais impressionantes, o Canadá oferece experiências únicas em todas as estações - desde esqui nas montanhas no inverno até caminhadas em parques nacionais no verão.</p>
+                    <p>Com uma rica herança indígena, britânica e francesa, o Canadá é um destino que combina modernidade com tradição, natureza com urbanidade, criando um destino verdadeiramente único.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Destaques do Canadá</h3>
+                    <div class="highlight-item">
+                        <i class="fas fa-tree"></i>
+                        <div>
+                            <h4>Natureza Expansiva</h4>
+                            <p>Parques nacionais, montanhas e lagos de tirar o fôlego</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-snowflake"></i>
+                        <div>
+                            <h4>Inverno Canadense</h4>
+                            <p>Esqui, snowboard e esportes de inverno de classe mundial</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-city"></i>
+                        <div>
+                            <h4>Cidades Vibrantes</h4>
+                            <p>Centros urbanos multiculturais e acolhedores</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <h4>Culinária Diversa</h4>
+                            <p>Desde iguarias locais até influências de todo o mundo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Voos -->
+        <section id="voos" class="flights-section">
+            <h2 class="section-title">Melhores Voos para o Canadá</h2>
+            <p>Encontre as melhores opções de voos para as principais cidades canadenses com os preços mais competitivos do mercado.</p>
+            
+            <div class="flights-grid">
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Air_Canada_Logo.svg/1200px-Air_Canada_Logo.svg.png" alt="Air Canada">
+                        <h4>Air Canada</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Toronto</strong>
+                            <p>Escala • 9h30min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 689</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/TAP_Portugal_logo.svg/1200px-TAP_Portugal_logo.svg.png" alt="TAP Portugal">
+                        <h4>TAP Portugal</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Porto → Montreal</strong>
+                            <p>Escala • 10h15min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 725</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Lufthansa_Logo_2018.svg/1200px-Lufthansa_Logo_2018.svg.png" alt="Lufthansa">
+                        <h4>Lufthansa</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Vancouver</strong>
+                            <p>2 Escalas • 14h20min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>10-21 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 849</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/British_Airways_Logo.svg/1200px-British_Airways_Logo.svg.png" alt="British Airways">
+                        <h4>British Airways</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Calgary</strong>
+                            <p>Escala • 11h45min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 799</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Cidades -->
+        <section id="cidades" class="cities-section">
+            <h2 class="section-title">Cidades Canadenses Imperdíveis</h2>
+            <p>Explore as cidades mais fascinantes do Canadá, cada uma com seu charme único e atrações inesquecíveis.</p>
+            
+            <div class="cities-grid">
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1519832979-6fa011b87667?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1710&q=80" alt="Toronto" class="city-img">
+                    <div class="city-info">
+                        <h3>Toronto</h3>
+                        <p>Maior cidade do Canadá, com a famosa CN Tower e diversidade cultural.</p>
+                        <div class="city-meta">
+                            <span>4-5 dias ideal</span>
+                            <a href="toronto.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1591822059941-5d9732490a8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Vancouver" class="city-img">
+                    <div class="city-info">
+                        <h3>Vancouver</h3>
+                        <p>Entre montanhas e oceano, oferece paisagens deslumbrantes e qualidade de vida.</p>
+                        <div class="city-meta">
+                            <span>3-4 dias ideal</span>
+                            <a href="vancouver.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1549085059-0a89d2e49c2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Montreal" class="city-img">
+                    <div class="city-info">
+                        <h3>Montreal</h3>
+                        <p>Capital cultural com herança francesa, festival internacional de jazz e gastronomia.</p>
+                        <div class="city-meta">
+                            <span>3-4 dias ideal</span>
+                            <a href="montreal.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1605025207886-5322f8ecc054?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Quebec" class="city-img">
+                    <div class="city-info">
+                        <h3>Quebec City</h3>
+                        <p>Patrimônio da UNESCO com arquitetura histórica e charmosa cultura francesa.</p>
+                        <div class="city-meta">
+                            <span>2-3 dias ideal</span>
+                            <a href="quebec.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2>Quer mais dicas sobre o Canadá?</h2>
+            <p>Assine nossa newsletter e receba guias detalhados, ofertas exclusivas e dicas de viagem para o Canadá.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Inscrever-se</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer --> 
+   <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe"></i> Global Voyage
+                </div>
+                <p>Especialistas em criar experiências de viagem inesquecíveis em 20 destinos ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#blog">Sobre nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> +351 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> rotalivre@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Good Voyage. Todos os direitos reservados.
+        </div>
+    </footer>   
+
+    <script>
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores ofertas para o Canadá no email ${email}`);
+                this.reset();
+            });
+        }
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

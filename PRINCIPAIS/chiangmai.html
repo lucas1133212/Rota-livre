@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiang Mai - Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 极速0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* Hero Section para Chiang Mai */
+        .city-hero {
+            height: 70vh;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlf极速Hx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1650&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 5% 4rem;
+        }
+
+        .city-he极速ro-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .city-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .city-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-right: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: #e69009;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Conteúdo Principal */
+        .city-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .overview-text {
+            line-height: 1.8;
+        }
+
+        .overview-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Mapa Interativo */
+        .map-section {
+            margin-bottom: 4rem;
+        }
+
+        #city-map {
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .map-info {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 1.5rem;
+        }
+
+        .map-info h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .attractions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .attraction-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: var(--light);
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .attraction-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .attraction-item i {
+            color: var(--accent);
+        }
+
+        .attraction-item:hover i {
+            color: white;
+        }
+
+        /* Seção de Pontos Turísticos */
+        .attractions-section {
+            margin-bottom: 4rem;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 12极速px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .attraction-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .attraction-info {
+            padding: 1.5rem;
+        }
+
+        .attraction-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .attraction-info p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .attraction-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Roteiro Section */
+        .itinerary-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6极速px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .itinerary-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .day-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .day-card h极速4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        .day-activities {
+            list-style-type: none;
+        }
+
+        .day-activities li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .day-activities li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Dicas Section */
+        .tips-section {
+            margin-bottom: 4rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .tip-card p {
+            color: #6b7280;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1594750018716-803f6e852c1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1650&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #e69009;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400极速px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap极速: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links极速 li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .city-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #city-map {
+                height: 300px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                ..
+            </a>
+            <div class="nav-links">
+                <a href="inicio20.html">Início</a>
+                <a href="inicio20.html#destinos">Destinos</a>
+                <a href="sobrenos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="city-hero">
+        <div class="city-hero-content">
+            <h1>Chiang Mai</h1>
+            <p>A rosa do norte da Tailândia, onde tradições ancestrais, templos sagrados e natureza exuberante se encontram em perfeita harmonia.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span>1.2 milhões de habitantes</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span>Capital do Norte</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Vale do Rio Ping</span>
+                </div>
+            </div>
+            
+            <div>
+                <a href="#mapa" class="btn">Ver Mapa Interativo</a>
+                <a href="#roteiro" class="btn btn-outline">Roteiro de 4 Dias</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="city-content">
+        <!-- Visão Geral -->
+        <section>
+            <h2 class="section-title">Sobre Chiang Mai</h2>
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>Chiang Mai, fundada em 1296, é a maior e culturalmente mais significativa cidade do norte da Tailândia. Cercada por montanhas e exuberantes florestas tropicais, a cidade serve como um portal para aventuras na natureza e experiências culturais autênticas.</p>
+                    <p>Conhecida como "A Rosa do Norte", Chiang Mai abriga mais de 300 templos budistas, muitos dos quais datam da época do Reino de Lanna. A Cidade Velha é cercada por muros e um fosso, testemunhando sua rica história como capital do antigo reino.</p>
+                    <p>Além dos templos, Chiang Mai é famosa por seus mercados de rua, cafés aconchegantes, escolas de culinária tailandesa e a proximidade com tribos das colinas, elefantes e belas paisagens naturais. O clima é mais ameno que em Bangkok, tornando-a um refúgio popular.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Destaques de Chiang Mai</h3>
+                    <div class="highlight-item">
+                        <i class="fas fa-place-of-worship"></i>
+                        <div>
+                            <h4>Templos Antigos</h4>
+                            <p>Mais de 300 templos, incluindo Wat Phra That Doi Suthep</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <h4>Culinária Única</h4>
+                            <p>Pratos típicos do norte como Khao Soi e Sai Oua</p>
+                        </div>
+                    </div>
+                    <极速div class="highlight-item">
+                        <i class="fas fa-mountain"></i>
+                        <div>
+                            <h4>Natureza</h4>
+                            <p>Montanhas, cachoeiras e parques nacionais</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-hands"></i>
+                        <div>
+                            <h4>Artesanato</h4>
+                            <p>Centro de produção de guarda-chuvas, prataria e cerâmica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa Interativo -->
+        <section id="mapa" class="map-section">
+            <h2 class="section-title">Mapa Interativo de Chiang Mai</h2>
+            <p>Explore os principais pontos turísticos de Chiang Mai no mapa interativo abaixo. Clique nos marcadores para obter informações sobre cada atração.</p>
+            
+            <div id="city-map"></div>
+            
+            <div class="map-info">
+                <h3>Principais Atrações de Chiang Mai</h3>
+                <div class="attractions-list">
+                    <div class="attraction-item" data-lat="18.8058" data-lng="98.9211" data-id="doi-suthep">
+                        <i class="fas fa-mountain"></i>
+                        <span>Doi Suthep</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7889" data-lng="98.9853" data-id="wat-chedi-luang">
+                        <i class="fas fa-stroopwafel"></i>
+                        <span>Wat Chedi Luang</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7965" data-lng="98.9929" data-id="wat-phra-singh">
+                        <i class="fas fa-place-of-worship"></i>
+                        <span>Wat Phra Singh</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7877" data-lng="99.0214" data-id="thapae-gate">
+                        <i class="fas fa-monument"></i>
+                        <span>Thapae Gate</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7883" data-lng="98.9847" data-id="sunday-market">
+                        <极速i class="fas fa-shopping-bag"></i>
+                        <span>Sunday Market</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7578" data-lng="98.9186" data-id="elephant-nature-park">
+                        <i class="fas fa-paw"></i>
+                        <span>Elephant Nature Park</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.8000" data-lng="98.9500" data-id="night-bazaar">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Night Bazaar</span>
+                    </div>
+                    <div class="attraction-item" data-lat="18.7758" data-lng="98.9717" data-id="warorot-market">
+                        <i class="fas fa-store"></i>
+                        <span>Warorot Market</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Pontos Turísticos -->
+        <section class="attractions-section">
+            <h2 class="section-title">Principais Pontos Turísticos</h2>
+            <p>Descubra as maravilhas culturais, históricas e naturais que fazem de Chiang Mai um destino único.</p>
+            
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1650&q=80" alt="Wat Phra That Doi Suthep" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Wat Phra That Doi Suthep</h3>
+                        <p>O templo mais sagrado do norte da Tailândia, localizado no topo de uma montanha com vista deslumbrante para a cidade.</p>
+                        <div class="attraction-meta">
+                            <span>50฿ entrada</span>
+                            <span><i class="fas fa-clock"></i> 2-3h visita</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1591081658710-4a2264ac7ca1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8f极速Hx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Wat Chedi Luang" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Wat Chedi Luang</h3>
+                        <p>Antigo templo no coração da cidade velha, com um imponente chedi (estupa) parcialmente em ruínas do século XV.</p>
+                        <div class="attraction-meta">
+                            <span>40฿ entrada</span>
+                            <span><i class="fas fa-clock"></i> 1-2h visita</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1594750018716-803f极速6e852c1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1650&极速q=80" alt="Elephant Nature Park" class="attraction-img">
+                    <div class="attraction-info">
+                        <h3>Elephant Nature Park</h3>
+                        <p>Santuario de elefantes resgatados onde os visitantes podem interagir com os animais de forma ética e responsável.</p>
+                        <div class="attraction-meta">
+                            <span>2500฿ tour</span>
+                            <span><i class="fas fa-clock"></i> Dia inteiro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roteiro Section -->
+        <section id="roteiro" class="itinerary-section">
+            <h2 class="section-title">Roteiro de 4 Dias em Chiang Mai</h2>
+            <p>Um guia completo para explorar o melhor de Chiang Mai em 4 dias, aproveitando ao máximo sua visita.</p>
+            
+            <div class="itinerary-days">
+                <div class="day-card">
+                    <h4>Dia 1: Cidade Velha e Templos</h4>
+                    <ul class="极速day-activities">
+                        <li>Manhã: Wat Chedi Luang, Wat Phra Singh e Wat Chiang Man</li>
+                        <li>Tarde: Almoço em restaurante local, Thapae Gate e muralhas</li>
+                        <li>Noite: Night Bazaar e jantar com danças tradicionais</li>
+                    </ul>
+                </div>
+                
+                <div class="day-card">
+                    <h4>Dia 2: Doi Suthep e Natureza</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Wat Phra That Doi Suthep e Palácio Real de Inverno</li>
+                        <li>Tarde: Almoço com vista, visita a tribo Hmong</li>
+                        <li>极速Noite: Massagem tailandesa e comida de rua</li>
+                    </ul>
+                </div>
+                
+                <div class="day-card">
+                    <h4>Dia 3: Elefantes e Artesanato</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Visita ética a santuário de elefantes</li>
+                        <li>Tarde: Aldeia dos guarda-chuvas Bo Sang e centro de cerâmica</li>
+                        <li>Noite: Sunday Walking Street (domingo) ou Night Market</li>
+                    </ul>
+                </div>
+                
+                <div class="day-card">
+                    <h4>Dia 4: Aventura e Cultura</h4>
+                    <ul class="day-activities">
+                        <li>Manhã: Zip line na floresta ou caminhada em cachoeira</极速li>
+                        <li>Tarde: Aula de culinária tailandesa</li>
+                        <li>Noite: Jantar de despedida em restaurante tradicional</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas Section -->
+        <section class="tips-section">
+            <h2 class="section-title">Dicas para Visitar Chiang Mai</h2>
+            <p>Conselhos úteis para aproveitar ao máximo sua viagem à capital do norte tailandês.</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h4>Melhor Época</h4>
+                    <p>Visite entre novembro e fevereiro para clima fresco e seco.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h4>Vestuário</h4>
+                    <p>Roupas leves para o dia, mas agasalho para noites frias e templos.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h4>Transporte</h4>
+                    <p>Use songthaews (pickups compartilhados) ou Grab para se locomover.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-elephant"></i>
+                    </div>
+                    <h4>Elefantes Éticos</h4>
+                    <p>Escolha santuários que não oferecem passeios ou shows com elefantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2>Quer mais dicas sobre Chiang Mai?</h2>
+            <p>Assine nossa newsletter e receba guias detalhados, ofertas exclusivas e dicas de viagem para o norte da Tailândia.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Inscrever-se</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe"></i> Global Voyage
+                </div>
+                <p>Especialistas em criar experiências de viagem inesquecíveis em 20 destinos ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="inicio20.html">Início</a></li>
+                    <li><a href="inicio20.html#destinos">Destinos</a></li>
+                    <li><a href="sobrenos.html">Sobre nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> +351 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> rotalivre@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Global Voyage. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inicializar o mapa
+        const map = L.map('city-map').setView([18.7883, 98.9853], 12);
+        
+        // Adicionar camada do mapa
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Pontos turísticos de Chiang Mai com coordenadas
+        const attractions = {
+            'doi-suthep': {
+                lat: 18.8058,
+                lng: 98.9211,
+                name: 'Wat Phra That Doi Suthep',
+                description: 'Templo sagrado no topo da montanha com vista panorâmica de Chiang Mai.'
+            },
+            'wat-chedi-luang': {
+                lat: 18.7889,
+                lng: 98.9853,
+                name: 'Wat Chedi Luang',
+                description: 'Antigo templo com imponente estupa no coração da cidade velha.'
+            },
+            'wat-phra-singh': {
+                lat: 18.7965,
+                lng: 98.9929,
+                name: 'Wat Phra Singh',
+                description: 'Importante templo que abriga o reverenciado Buda Phra Singh.'
+            },
+            'thapae-gate': {
+                lat: 18.7877,
+                lng: 99.0214,
+                name: 'Thapae Gate',
+                description: 'Portão histórico da cidade velha e ponto de encontro popular.'
+            },
+            'sunday-market': {
+                lat: 18.7883,
+                lng: 98.9847,
+                name: 'Sunday Walking Street',
+                description: 'Famoso mercado de rua que acontece aos domingos na rua Ratchadamnoen.'
+            },
+            'elephant-nature-park': {
+                lat: 18.7578,
+                lng: 98.9186,
+                name: 'Elephant Nature Park',
+                description: 'Santuario de elefantes resgatados que oferece experiências éticas.'
+            },
+            'night-bazaar': {
+                lat: 18.7833,
+                lng: 99.0000,
+                name: 'Night Bazaar',
+                description: 'Mercado noturno com artesanato, roupas e comida de rua.'
+            },
+            'warorot-market': {
+                lat: 18.7883,
+                lng: 98.9983,
+                name: 'Warorot Market',
+                description: 'Mercado tradicional com produtos locais, especiarias e comida.'
+            }
+        };
+        
+        // Adicionar marcadores para cada atração
+        for (const id in attractions) {
+            const attr = attractions[id];
+            const marker = L.marker([attr.lat, attr.lng]).addTo(map);
+            marker.bindPopup(`
+                <strong>${attr.name}</strong><br>
+                ${attr.description}
+            `);
+        }
+        
+        // Eventos para os itens da lista
+        document.querySelectorAll('.attraction-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const attr = attractions[id];
+                map.setView([attr.lat, attr.lng], 15);
+                
+                // Destacar item selecionado
+                document.querySelectorAll('.attraction-item').forEach(i => i.style.background = '');
+                this.style.background = 'var(--primary)';
+                this.style.color = 'white';
+            });
+        });
+        
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores dicas para Chiang Mai no email ${email}`);
+                this.reset();
+            });
+        }
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

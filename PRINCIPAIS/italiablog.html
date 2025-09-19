@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro de 10 dias pela Itália | Global Voyage Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;       /* Azul vibrante */
+            --secondary: #1e40af;     /* Azul escuro */
+            --accent: #f59e0b;        /* Laranja dourado */
+            --dark: #1f2937;          /* Cinza escuro */
+            --light: #f9fafb;         /* Fundo claro */
+            --text: #374151;          /* Texto principal */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 🎯 Header Moderno */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* 🌟 Hero Section para Post */
+        .post-hero {
+            height: 50vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1503917988258-f87a78e3c995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 5% 4rem;
+        }
+
+        .post-hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .post-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            max-width: 800px;
+        }
+
+        .post-hero .meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-hero .meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .category-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* 📌 Layout do Post */
+        .blog-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .post-content {
+            padding: 3rem;
+        }
+
+        .post-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 2rem;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .social-share {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-share a {
+            color: var(--text);
+            transition: color 0.3s;
+        }
+
+        .social-share a:hover {
+            color: var(--primary);
+        }
+
+        .post-text {
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 2rem;
+        }
+
+        .post-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .post-text h2 {
+            font-size: 1.6rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--dark);
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .post-text h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .post-text img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-text blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #6b7280;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .tag {
+            background: #e5e7eb;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 📚 Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar-widget {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .popular-posts {
+            list-style: none;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .popular-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .popular-post-img {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .popular-post-title {
+            font-size: 0.9rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            text-decoration: none;
+            display: block;
+        }
+
+        .popular-post-date {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        .categories-list a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .categories-list a:hover {
+            color: var(--primary);
+        }
+
+        .categories-list span {
+            background: #e5e7eb;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        /* ✈️ Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #e69009;
+        }
+
+        /* 🏁 Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* 📱 Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .post-hero {
+                height: 40vh;
+                min-height: 300px;
+                padding-bottom: 2rem;
+            }
+
+            .post-hero h1 {
+                font-size: 2rem;
+            }
+
+            .blog-container {
+                grid-template-columns: 1fr;
+                padding: 2rem 5%;
+            }
+
+            .post-content {
+                padding: 2rem;
+            }
+
+            .post-meta {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .sidebar {
+                position: static;
+                margin-top: 3rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🚀 Header com Logo PNG -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="logo.png" alt="Global Voyage" class="logo-img">
+                Global Voyage
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 🌟 Hero Section do Post -->
+    <section class="post-hero">
+        <div class="post-hero-content">
+            <span class="category-badge">Europa</span>
+            <h1>Roteiro de 10 dias pela Itália: Roma, Florença e Veneza</h1>
+            <div class="meta">
+                <span><i class="far fa-calendar"></i> 15 Jun 2023</span>
+                <span><i class="far fa-clock"></i> 8 min de leitura</span>
+                <span><i class="far fa-eye"></i> 1.2K visualizações</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📌 Conteúdo do Post -->
+    <div class="blog-container">
+        <main class="blog-post">
+            <article class="post-content">
+                <div class="post-meta">
+                    <div class="post-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Autor" class="author-img">
+                        <div class="author-info">
+                            <h4>Ana Beatriz</h4>
+                            <p>Especialista em Viagens pela Europa</p>
+                        </div>
+                    </div>
+                    <div class="social-share">
+                        <span>Compartilhe:</span>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="post-text">
+                    <p>A Itália é um daqueles destinos que todo mundo deveria visitar pelo menos uma vez na vida. Com sua incrível combinação de história, arte, gastronomia e paisagens deslumbrantes, este país oferece experiências inesquecíveis. Neste guia, vou compartilhar o roteiro perfeito para 10 dias na Itália, passando por Roma, Florença e Veneza.</p>
+
+                    <h2>Dias 1-4: Roma - A Cidade Eterna</h2>
+                    
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1592&q=80" alt="Coliseu em Roma">
+                    
+                    <p><strong>Dia 1:</strong> Chegada a Roma e check-in no hotel. Sugiro começar pelo bairro Trastevere para um jantar autêntico em uma trattoria local.</p>
+                    
+                    <p><strong>Dia 2:</strong> Dia dos monumentos imperiais: Coliseu, Fórum Romano e Palatino. Reserve as entradas com antecedência para evitar filas.</p>
+                    
+                    <p><strong>Dia 3:</strong> Vaticano: Museus Vaticanos, Capela Sistina e Basílica de São Pedro. Dica: visite no final da tarde para evitar multidões.</p>
+                    
+                    <p><strong>Dia 4:</strong> Fontana di Trevi, Panteão e Piazza Navona. Termine o dia com um passeio pela Via Veneto.</p>
+                    
+                    <blockquote>
+                        "Roma é como um livro de história aberto, onde cada rua, cada praça conta uma história milenar."
+                    </blockquote>
+                    
+                    <h2>Dias 5-7: Florença - Berço do Renascimento</h2>
+                    
+                    <img src="https://images.unsplash.com/photo-1492962827063-e5ea0d8c01f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1581&q=80" alt="Ponte Vecchio em Florença">
+                    
+                    <p><strong>Dia 5:</strong> Viagem de trem para Florença (1h30). À tarde, visite o Duomo e suba até a cúpula para uma vista incrível.</p>
+                    
+                    <p><strong>Dia 6:</strong> Galeria Uffizi pela manhã (reserve com antecedência) e Galleria dell'Accademia para ver o David de Michelangelo à tarde.</p>
+                    
+                    <p><strong>Dia 7:</strong> Dia de excursão para Pisa (Torre Inclinada) e/ou San Gimignano, famosa por suas torres medievais.</p>
+                    
+                    <h2>Dias 8-10: Veneza - A Cidade dos Canais</h2>
+                    
+                    <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Canais de Veneza">
+                    
+                    <p><strong>Dia 8:</strong> Trem para Veneza (2h). Passeio pela Piazza San Marco e Basílica. À noite, prove cicchetti (tapas venezianas) em um bacaro.</p>
+                    
+                    <p><strong>Dia 9:</strong> Visita ao Palácio Ducal e Ponte dos Suspiros. À tarde, passeio de gôndola pelos canais menores (menos turísticos).</p>
+                    
+                    <p><strong>Dia 10:</strong> Excursão às ilhas de Murano (vidro) e Burano (casas coloridas). Voo de retorno à noite.</p>
+                    
+                    <h2>Dicas Essenciais</h2>
+                    
+                    <p><strong>Transporte:</strong> O trem de alta velocidade é a melhor opção entre cidades. Compre bilhetes com antecedência no site da Trenitalia.</p>
+                    
+                    <p><strong>Hospedagem:</strong> Em Roma, fique perto do centro histórico. Em Florença, perto do Duomo. Em Veneza, prefira bairros menos turísticos como Cannaregio.</p>
+                    
+                    <p><strong>Gastronomia:</strong> Não deixe de provar cacio e pepe em Roma, bistecca alla fiorentina em Florença e frutti di mare em Veneza.</p>
+                    
+                    <p><strong>Orçamento:</strong> Reserve cerca de €100-150 por dia por pessoa (incluindo hospedagem média, alimentação e atrações).</p>
+                </div>
+
+                <div class="post-tags">
+                    <a href="#" class="tag">Itália</a>
+                    <a href="#" class="tag">Roma</a>
+                    <a href="#" class="tag">Florença</a>
+                    <a href="#" class="tag">Veneza</a>
+                    <a href="#" class="tag">Roteiro</a>
+                    <a href="#" class="tag">Europa</a>
+                </div>
+            </article>
+        </main>
+
+        <!-- 📚 Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Posts Populares</h3>
+                <ul class="popular-posts">
+                    <li class="popular-post">
+                        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1530&q=80" alt="Tailândia" class="popular-post-img">
+                        <div>
+                            <a href="post-2.html" class="popular-post-title">Guia completo para mochileiros na Tailândia</a>
+                            <span class="popular-post-date">2 Jun 2023</span>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Canadá" class="popular-post-img">
+                        <div>
+                            <a href="post-3.html" class="popular-post-title">Experiências únicas no Canadá durante o inverno</a>
+                            <span class="popular-post-date">20 Mai 2023</span>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="França" class="popular-post-img">
+                        <div>
+                            <a href="post-6.html" class="popular-post-title">Gastronomia francesa: Onde comer em Paris sem gastar muito</a>
+                            <span class="popular-post-date">10 Abr 2023</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Categorias</h3>
+                <ul class="categories-list">
+                    <li><a href="#">Europa <span>12</span></a></li>
+                    <li><a href="#">Ásia <span>8</span></a></li>
+                    <li><a href="#">Américas <span>5</span></a></li>
+                    <li><a href="#">África <span>3</span></a></li>
+                    <li><a href="#">Oceania <span>4</span></a></li>
+                    <li><a href="#">Gastronomia <span>7</span></a></li>
+                    <li><a href="#">Dicas <span>15</span></a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Sobre o Autor</h3>
+                <div class="post-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Autor" class="author-img">
+                    <div class="author-info">
+                        <h4>Ana Beatriz</h4>
+                        <p>Jornalista de viagens com 10 anos de experiência, já visitou mais de 40 países e é apaixonada por cultura e gastronomia italiana.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ✈️ Newsletter -->
+    <section class="newsletter">
+        <h2>Assine nossa newsletter</h2>
+        <p>Receba dicas de viagem, roteiros exclusivos e ofertas especiais diretamente no seu e-mail.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+            <button type="submit" class="newsletter-btn">Inscrever-se</button>
+        </form>
+    </section>
+
+    <!-- 🏁 Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe"></i> Global Voyage
+                </div>
+                <p>Especialistas em criar experiências de viagem inesquecíveis em 20 destinos ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> +351 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> info@globalvoyage.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Lisboa, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 Global Voyage. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // 📧 Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores ofertas para ${email}`);
+                this.reset();
+            });
+        }
+    </script>
+</body>
+</html>

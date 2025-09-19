@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angola - Viagens PALOP</title>
+    <style>
+        :root {
+            --primary-color: #08a78d;
+            --secondary-color: #006b5f;
+            --accent-color: #f8c537;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 70px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://mediaim.expedia.com/destination/1/812169e9f9280fb407e27725a022e4f5.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        /* Flight Section */
+        .flight-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .flight-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .flight-card {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+        
+        .flight-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .flight-card p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .flight-card i {
+            width: 25px;
+            color: var(--primary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-tap {
+            background: #ff0000;
+        }
+        
+        .btn-tap:hover {
+            background: #cc0000;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Hotels Section */
+        .hotels-section {
+            margin-bottom: 50px;
+        }
+        
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .hotel-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .hotel-content {
+            padding: 20px;
+        }
+        
+        .hotel-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-stars {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        .hotel-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .hotel-features {
+            margin-bottom: 15px;
+        }
+        
+        .hotel-features span {
+            display: inline-block;
+            background: var(--light-bg);
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin-bottom: 30px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="inicio11.html">
+                <img src="logo.png" alt="Viagens PALOP" class="logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="inicio11.html">Início</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Angola</h1>
+            <p>Da vibrante Luanda às paisagens deslumbrantes do deserto do Namibe</p>
+            <a href="#voos" class="btn">Ver Voos</a>
+            <a href="roteiro_angola.html" class="btn">Roterizar</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Flight Section -->
+        <section id="voos" class="flight-section">
+            <h2 class="section-title">Voos para Angola</h2>
+            <div class="flight-info">
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> TAP Air Portugal</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~7h de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 5x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €500-€800</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Direto de Lisboa</p>
+                    <div class="btn-container">
+                        <a href="https://www.flytap.com/pt-pt/" class="btn btn-tap" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Reservar na TAP
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> TAAG Angola Airlines</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~6h30 de Lisboa</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 4x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €450-€700</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Direto de Lisboa</p>
+                    <div class="btn-container">
+                        <a href="https://www.taag.com/" class="btn" target="_blank" style="background-color: #cc0000;">
+                            <i class="fas fa-external-link-alt"></i> Reservar na TAAG
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flight-card">
+                    <h3><i class="fas fa-plane"></i> Lufthansa</h3>
+                    <p><i class="fas fa-clock"></i> Duração: ~9h de Frankfurt</p>
+                    <p><i class="fas fa-calendar-alt"></i> Frequência: 3x por semana</p>
+                    <p><i class="fas fa-euro-sign"></i> Preço médio: €600-€900</p>
+                    <p><i class="fas fa-info-circle"></i> Conexões: Via Frankfurt</p>
+                    <div class="btn-container">
+                        <a href="https://www.lufthansa.com/" class="btn" target="_blank" style="background-color: #1a2e6b;">
+                            <i class="fas fa-external-link-alt"></i> Reservar na Lufthansa
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flight-card" style="max-width: 800px; margin: 0 auto;">
+                <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+                <p><strong>Documentação necessária:</strong> Passaporte válido (mínimo 6 meses), visto de turista (obrigatório obter antes da viagem), certificado internacional de vacinação contra febre amarela.</p>
+                <p><strong>Melhor época para visitar:</strong> Maio a Outubro (estação seca com temperaturas mais amenas).</p>
+                <p><strong>Fuso horário:</strong> GMT+1 (mesmo que Lisboa no verão, +1h no inverno).</p>
+            </div>
+        </section>
+
+        <!-- Hotels Section -->
+        <section class="hotels-section">
+            <h2 class="section-title">MELHORES HOTEIS EM QUE PODES FICAR</h2>
+            <div class="hotel-grid">
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Epic Sana Luanda" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Epic Sana Luanda</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Localizado no coração de Luanda, oferece vistas deslumbrantes para a baía, piscina no terraço e spa de luxo.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-swimming-pool"></i> Piscina</span>
+                            <span><i class="fas fa-spa"></i> Spa</span>
+                            <span><i class="fas fa-utensils"></i> 3 Restaurantes</span>
+                        </div>
+                        <p class="hotel-price">€200-€400/noite</p>
+                        <a href="https://www.epic.sanahotels.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Lodge do Kwanza" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Lodge do Kwanza</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Às margens do rio Kwanza, oferece bungalows rústicos e experiências de ecoturismo.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-leaf"></i> Ecológico</span>
+                            <span><i class="fas fa-water"></i> Rio</span>
+                            <span><i class="fas fa-hiking"></i> Trilhas</span>
+                            <span><i class="fas fa-fish"></i> Pesca</span>
+                        </div>
+                        <p class="hotel-price">€80-€150/noite</p>
+                        <a href="https://www.lodgedokwanza.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+                
+                <div class="hotel-card">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hotel Serra da Chela" class="hotel-img">
+                    <div class="hotel-content">
+                        <h3>Hotel Serra da Chela</h3>
+                        <div class="hotel-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>No planalto da Huíla, oferece clima ameno e vistas para as montanhas.</p>
+                        <div class="hotel-features">
+                            <span><i class="fas fa-mountain"></i> Montanhas</span>
+                            <span><i class="fas fa-umbrella-beach"></i> Piscina</span>
+                            <span><i class="fas fa-hiking"></i> Caminhadas</span>
+                        </div>
+                        <p class="hotel-price">€100-€200/noite</p>
+                        <a href="https://www.serradachela.com/" class="btn" target="_blank">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h2 class="section-title">Informações Úteis</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Pontos Turísticos</h3>
+                    <ul>
+                        <li><strong>Ilha do Cabo:</strong> Praias e vida noturna em Luanda</li>
+                        <li><strong>Parque Nacional da Kissama:</strong> Safári para ver elefantes e outros animais</li>
+                        <li><strong>Deserto do Namibe:</strong> Dunas impressionantes e paisagens únicas</li>
+                        <li><strong>Quedas do Kalandula:</strong> Uma das maiores cachoeiras da África</li>
+                        <li><strong>Lubango:</strong> Cidade do planalto com clima ameno e paisagens</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-utensils"></i> Gastronomia</h3>
+                    <ul>
+                        <li><strong>Muamba de galinha:</strong> Prato nacional com quiabo e óleo de palma</li>
+                        <li><strong>Calulu:</strong> Peixe ou carne seca com quiabo e berinjela</li>
+                        <li><strong>Funge:</strong> Acompanhamento de farinha de mandioca</li>
+                        <li><strong>Mufete:</strong> Peixe grelhado com feijão de óleo de palma</li>
+                        <li><strong>Café angolano:</strong> Um dos melhores do mundo</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> Dicas de Viagem</h3>
+                    <ul>
+                        <li>Moeda: Kwanza (AOA), mas USD são aceitos em muitos lugares</li>
+                        <li>Idioma: Português (oficial) e línguas locais</li>
+                        <li>Tomadas: Tipo C (220V)</li>
+                        <li>Segurança: Evite áreas isoladas à noite em Luanda</li>
+                        <li>Transporte: Aluguel de carro com motorista recomendado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-title">Galeria de Angola</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1624967110291-6d6a0b8a1b0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Luanda" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Deserto do Namibe" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80" alt="Quedas do Kalandula" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Parque da Kissama" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Cultura Angolana" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470114716159-e389f8712fda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Praias de Angola" class="gallery-img">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="inicio11.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="contato.html">Contato</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 Viagens PALOP</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

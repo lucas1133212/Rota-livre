@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalize Seu Roteiro | Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Modal de Cadastro/Login */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Seção do Planejador */
+        .planner-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .planner-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .planner-steps {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .step {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: #e5e7eb;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .step.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .planner-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Painel de Controle */
+        .control-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .control-section {
+            margin-bottom: 2rem;
+        }
+
+        .control-section h3 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .city-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .attraction-card {
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .attraction-card:hover {
+            background: #e5e7eb;
+        }
+
+        .attraction-card.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Mapa */
+        #route-map {
+            height: 500px;
+            background: #eee;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Itinerário Gerado */
+        #itinerary-result {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .day-itinerary {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .day-itinerary:last-child {
+            border-bottom: none;
+        }
+
+        .save-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .planner-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .planner-steps {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-globe"></i> Global Voyage
+        </a>
+        <div class="auth-buttons">
+            <button id="login-btn" class="btn btn-outline">Login</button>
+            <button id="register-btn" class="btn btn-primary">Cadastre-se</button>
+        </div>
+    </header>
+
+    <!-- Modal de Cadastro -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Criar Conta</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-name">Nome Completo</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">E-mail</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Senha</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <div class="planner-header">
+            <h1>Personalize Seu Roteiro na Itália</h1>
+            <p>Crie o itinerário perfeito para sua viagem dos sonhos</p>
+            
+            <div class="planner-steps">
+                <div class="step active">1. Escolha suas cidades</div>
+                <div class="step">2. Selecione atrações</div>
+                <div class="step">3. Ajuste seu roteiro</div>
+                <div class="step">4. Salve e compartilhe</div>
+            </div>
+        </div>
+
+        <div class="planner-container">
+            <!-- Painel de Controle -->
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>Cidades para Visitar</h3>
+                    <div class="city-option">
+                        <input type="checkbox" id="city-rome" checked>
+                        <label for="city-rome">Roma (4 dias)</label>
+                    </div>
+                    <div class="city-option">
+                        <input type="checkbox" id="city-florence">
+                        <label for="city-florence">Florença (3 dias)</label>
+                    </div>
+                    <div class="city-option">
+                        <input type="checkbox" id="city-venice">
+                        <label for="city-venice">Veneza (3 dias)</label>
+                    </div>
+                    <div class="city-option">
+                        <input type="checkbox" id="city-milan">
+                        <label for="city-milan">Milão (2 dias)</label>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Atrações em Roma</h3>
+                    <div class="attraction-card" data-lat="41.8902" data-lng="12.4922">
+                        Coliseu e Fórum Romano
+                    </div>
+                    <div class="attraction-card" data-lat="41.9022" data-lng="12.4539">
+                        Vaticano e Basílica de São Pedro
+                    </div>
+                    <div class="attraction-card" data-lat="41.9009" data-lng="12.4833">
+                        Fontana di Trevi
+                    </div>
+                    <div class="attraction-card" data-lat="41.8986" data-lng="12.4769">
+                        Panteão
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="btn btn-primary" style="width: 100%;">
+                    Gerar Meu Roteiro
+                </button>
+            </div>
+
+            <!-- Mapa -->
+            <div id="route-map"></div>
+        </div>
+
+        <!-- Resultado do Itinerário -->
+        <div id="itinerary-result">
+            <h2>Seu Roteiro Personalizado</h2>
+            
+            <div class="day-itinerary">
+                <h3>Dia 1: Chegada a Roma</h3>
+                <ul>
+                    <li>Check-in no hotel</li>
+                    <li>Jantar no Trastevere</li>
+                </ul>
+            </div>
+            
+            <div class="day-itinerary">
+                <h3>Dia 2: Roma Imperial</h3>
+                <ul>
+                    <li>Manhã: Coliseu e Fórum Romano</li>
+                    <li>Tarde: Panteão e Piazza Navona</li>
+                </ul>
+            </div>
+            
+            <div class="save-actions">
+                <button id="save-itinerary" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Salvar Roteiro
+                </button>
+                <button id="print-itinerary" class="btn btn-outline">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Variáveis globais
+        let currentUser = null;
+        let map;
+        let itineraryMarkers = [];
+        
+        // Elementos DOM
+        const registerModal = document.getElementById('register-modal');
+        const loginModal = document.getElementById('login-modal');
+        const registerBtn = document.getElementById('register-btn');
+        const loginBtn = document.getElementById('login-btn');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const generateBtn = document.getElementById('generate-btn');
+        const saveItineraryBtn = document.getElementById('save-itinerary');
+        const itineraryResult = document.getElementById('itinerary-result');
+        
+        // Event Listeners
+        registerBtn.addEventListener('click', () => registerModal.style.display = 'flex');
+        loginBtn.addEventListener('click', () => loginModal.style.display = 'flex');
+        
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                registerModal.style.display = 'none';
+                loginModal.style.display = 'none';
+            });
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === registerModal) registerModal.style.display = 'none';
+            if (e.target === loginModal) loginModal.style.display = 'none';
+        });
+        
+        // Formulários
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            // Simulação de cadastro
+            currentUser = { name, email };
+            alert(`Cadastro realizado com sucesso, ${name}!`);
+            registerModal.style.display = 'none';
+            updateAuthUI();
+        });
+        
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simulação de login
+            currentUser = { name: "Usuário Teste", email };
+            alert(`Bem-vindo de volta!`);
+            loginModal.style.display = 'none';
+            updateAuthUI();
+        });
+        
+        // Atualizar UI de autenticação
+        function updateAuthUI() {
+            if (currentUser) {
+                document.querySelector('.auth-buttons').innerHTML = `
+                    <span>Olá, ${currentUser.name.split(' ')[0]}</span>
+                    <button id="logout-btn" class="btn btn-outline">Sair</button>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            }
+        }
+        
+        // Logout
+        function logout() {
+            currentUser = null;
+            updateAuthUI();
+            location.reload();
+        }
+        
+        // Inicializar Mapa
+        function initMap() {
+            map = L.map('route-map').setView([41.8719, 12.5674], 6); // Centro na Itália
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+        }
+        
+        // Gerar Roteiro
+        generateBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                alert('Por favor, faça login ou cadastre-se para personalizar seu roteiro!');
+                registerModal.style.display = 'flex';
+                return;
+            }
+            
+            // Limpar marcadores anteriores
+            itineraryMarkers.forEach(marker => map.removeLayer(marker));
+            itineraryMarkers = [];
+            
+            // Adicionar marcadores para atrações selecionadas
+            document.querySelectorAll('.attraction-card.selected').forEach(card => {
+                const lat = card.dataset.lat;
+                const lng = card.dataset.lng;
+                const title = card.textContent.trim();
+                
+                const marker = L.marker([lat, lng]).addTo(map)
+                    .bindPopup(title);
+                
+                itineraryMarkers.push(marker);
+            });
+            
+            // Ajustar visualização do mapa
+            if (itineraryMarkers.length > 0) {
+                const group = new L.featureGroup(itineraryMarkers);
+                map.fitBounds(group.getBounds());
+            }
+            
+            // Mostrar resultado
+            itineraryResult.style.display = 'block';
+        });
+        
+        // Selecionar atrações
+        document.querySelectorAll('.attraction-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+        });
+            
+        // Salvar roteiro
+        saveItineraryBtn.addEventListener('click', function() {
+            if (!currentUser) {
+                alert('Por favor, faça login para salvar seu roteiro!');
+                loginModal.style.display = 'flex';
+                return;
+            }
+            
+            // Simulação de salvamento
+            alert('Roteiro salvo com sucesso em sua conta!');
+        });
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+        });
+    </script>
+</body>
+</html>     

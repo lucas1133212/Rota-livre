@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marrocos - Global Voyage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c1470c;
+            --secondary: #8b2c04;
+            --accent: #d98c29;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --text: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--primary) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* Hero Section para Marrocos */
+        .country-hero {
+            height: 70vh;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1543349689-9a4d426bee8e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1701&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 5% 4rem;
+        }
+
+        .country-hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .country-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .country-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-right: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: #c47a20;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Conteúdo Principal */
+        .country-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .overview-text {
+            line-height: 1.8;
+        }
+
+        .overview-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Seção de Voos */
+        .flights-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .flights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .flight-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .flight-airline {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .flight-airline img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .flight-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* Seção de Cidades */
+        .cities-section {
+            margin-bottom: 4rem;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .city-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .city-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .city-info {
+            padding: 1.5rem;
+        }
+
+        .city-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .city-info p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .city-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-city-btn {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #c47a20;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .country-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="inicio20.html" class="logo">
+                <img src="rotalivre.png" alt="Global Voyage" class="logo-img">
+                ..
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="blog.html">Blog</a>
+                <a href="contato.html">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="country-hero">
+        <div class="country-hero-content">
+            <h1>Marrocos</h1>
+            <p>Descubra o fascinante reino do norte da África, onde tradição e modernidade se encontram em meio a paisagens deslumbrantes.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span>37 milhões de habitantes</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-language"></i>
+                    <span>Idiomas: Árabe, Berbere, Francês</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Moeda: Dirham marroquino (MAD)</span>
+                </div>
+            </div>
+            
+            <div>
+                <a href="#voos" class="btn">Ver Melhores Voos</a>
+                <a href="#cidades" class="btn btn-outline">Explorar Cidades</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="country-content">
+        <!-- Visão Geral -->
+        <section>
+            <h2 class="section-title">Sobre Marrocos</h2>
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>Marrocos é um país do norte da África com costa no Oceano Atlântico e no Mar Mediterrâneo. Distingue-se pela sua cultura islâmica, influências europeias e berberes, e pelas suas paisagens variadas que vão desde desertos a montanhas e praias.</p>
+                    <p>O país é conhecido pelas suas medinas (centros históricos), souks (mercados tradicionais), palácios, mesquitas e pela rica gastronomia que combina sabores árabes, mediterrânicos e africanos. A hospitalidade marroquina é lendária, com o chá de menta sendo um símbolo de boas-vindas.</p>
+                    <p>Com um clima que varia entre mediterrâneo no norte e desértico no sul, Marrocos é um destino que pode ser visitado durante todo o ano, oferecendo experiências únicas em cada estação.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Destaques de Marrocos</h3>
+                    <div class="highlight-item">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <h4>Gastronomia Rica</h4>
+                            <p>Cuscuz, tajine, pastilla e chá de menta</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-landmark"></i>
+                        <div>
+                            <h4>Patrimônio Cultural</h4>
+                            <p>9 locais considerados Patrimônio Mundial pela UNESCO</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <h4>Paisagens Diversas</h4>
+                            <p>Deserto do Saara, Montanhas do Atlas e litoral</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div>
+                            <h4>Artesanato Tradicional</h4>
+                            <p>Tapetes, cerâmica, couro e joalharia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Voos -->
+        <section id="voos" class="flights-section">
+            <h2 class="section-title">Melhores Voos para Marrocos</h2>
+            <p>Encontre as melhores opções de voos para as principais cidades marroquinas com os preços mais competitivos do mercado.</p>
+            
+            <div class="flights-grid">
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Royal_Air_Maroc_logo.svg/1200px-Royal_Air_Maroc_logo.svg.png" alt="Royal Air Maroc">
+                        <h4>Royal Air Maroc</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Casablanca</strong>
+                            <p>Direto • 1h30min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 245</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://logos-world.net/wp-content/uploads/2020/03/Ryanair-Logo.png" alt="Ryanair">
+                        <h4>Ryanair</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Porto → Marrakech</strong>
+                            <p>Direto • 2h15min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>5-10 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 169</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://static.wikia.nocookie.net/aviation-airport/images/6/6a/Lufthansa_Logo_2018.svg.png/revision/latest?cb=20240530115744" alt="Lufthansa">
+                        <h4>Lufthansa</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Fez</strong>
+                            <p>Escala • 5h45min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 329</div>
+                </div>
+                
+                <div class="flight-card">
+                    <div class="flight-airline">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/TAP_Portugal_logo.svg/1200px-TAP_Portugal_logo.svg.png" alt="TAP Air Portugal">
+                        <h4>TAP Portugal</h4>
+                    </div>
+                    <div class="flight-details">
+                        <div>
+                            <strong>Lisboa → Tânger</strong>
+                            <p>Direto • 1h10min</p>
+                        </div>
+                        <div>
+                            <strong>Ida e Volta</strong>
+                            <p>7-14 noites</p>
+                        </div>
+                    </div>
+                    <div class="flight-price">€ 199</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Cidades -->
+        <section id="cidades" class="cities-section">
+            <h2 class="section-title">Cidades Marroquinas Imperdíveis</h2>
+            <p>Explore as cidades mais fascinantes de Marrocos, cada uma com seu charme único e atrações inesquecíveis.</p>
+            
+            <div class="cities-grid">
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Marrakech" class="city-img">
+                    <div class="city-info">
+                        <h3>Marrakech</h3>
+                        <p>A "Cidade Vermelha", com sua praça Jemaa el-Fnaa, souks e palácios.</p>
+                        <div class="city-meta">
+                            <span>3-4 dias ideal</span>
+                            <a href="marrakech.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1575877091466-beff298274c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Fez" class="city-img">
+                    <div class="city-info">
+                        <h3>Fez</h3>
+                        <p>Capital cultural e espiritual, com a medina medieval melhor preservada.</p>
+                        <div class="city-meta">
+                            <span>2-3 dias ideal</span>
+                            <a href="fez.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1594736797933-d0401ba94653?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1174&q=80" alt="Casablanca" class="city-img">
+                    <div class="city-info">
+                        <h3>Casablanca</h3>
+                        <p>Centro econômico com a grandiosa Mesquita Hassan II e influência francesa.</p>
+                        <div class="city-meta">
+                            <span>2 dias ideal</span>
+                            <a href="casablanca.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1621264963286-0e403f49bd99?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80" alt="Chefchaouen" class="city-img">
+                    <div class="city-info">
+                        <h3>Chefchaouen</h3>
+                        <p>A "Cidade Azul" nas montanhas do Rif, com ruas azuis e atmosfera tranquila.</p>
+                        <div class="city-meta">
+                            <span>1-2 dias ideal</span>
+                            <a href="chefchaouen.html" class="view-city-btn">Explorar <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <h2>Quer mais dicas sobre Marrocos?</h2>
+            <p>Assine nossa newsletter e receba guias detalhados, ofertas exclusivas e dicas de viagem para Marrocos.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Inscrever-se</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer --> 
+   <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-globe"></i> Global Voyage
+                </div>
+                <p>Especialistas em criar experiências de viagem inesquecíveis em 20 destinos ao redor do mundo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#blog">Sobre nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> +351 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> rotalivre@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Castelo Branco, Portugal</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Good Voyage. Todos os direitos reservados.
+        </div>
+    </footer>   
+
+    <script>
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Obrigado por se inscrever! Enviaremos nossas melhores ofertas para Marrocos no email ${email}`);
+                this.reset();
+            });
+        }
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro de Moçambique com Mapa de Linhas</title>
+    <style>
+        :root {
+            --primary-color: #08a78d;
+            --secondary-color: #006b5f;
+            --accent-color: #f8c537;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 70px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .active {
+            color: var(--primary-color) !important;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .signup-btn {
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            color: white;
+        }
+        
+        .signup-btn:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .user-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            display: none;
+            z-index: 10;
+        }
+        
+        .user-menu.show {
+            display: block;
+        }
+        
+        .user-menu a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            white-space: nowrap;
+        }
+        
+        .user-menu a:hover {
+            background: var(--light-bg);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-modal:hover {
+            color: var(--text-color);
+        }
+        
+        .modal-title {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1566912324547-bf2194e6d1d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+        
+        /* Login Required Message */
+        .login-required {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .login-required h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .login-required p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .login-required-btn {
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-required-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Itinerary Customizer */
+        .itinerary-customizer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .activities-selector {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .itinerary-preview {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-category {
+            margin-bottom: 30px;
+        }
+        
+        .category-title {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-title i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .activity-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .activity-option:hover {
+            background: var(--light-bg);
+        }
+        
+        .activity-option input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+        
+        .activity-info {
+            flex: 1;
+        }
+        
+        .activity-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .activity-duration {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        
+        .activity-duration i {
+            margin-right: 5px;
+        }
+        
+        /* Itinerary Preview */
+        .preview-day {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .preview-day:last-child {
+            border-bottom: none;
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .day-title {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+        
+        .day-duration {
+            background: var(--accent-color);
+            color: var(--text-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .preview-activity {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .activity-time {
+            min-width: 80px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .activity-details {
+            flex: 1;
+        }
+        
+        /* Save Itinerary Button */
+        .save-itinerary {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .save-itinerary:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Interactive Map Section */
+        .map-section {
+            margin-top: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .map-container {
+            height: 500px;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #itinerary-map {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .map-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .map-btn {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .map-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin-bottom: 30px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 10px;
+            }
+            
+            .auth-buttons {
+                margin-top: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="inicio11.html">
+                <img src="logo.png" alt="Viagens PALOP" class="logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="inicio11.html">Início</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="roteiros.html" class="active">Roteiros</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li id="auth-buttons" class="auth-buttons">
+                        <button class="auth-btn login-btn" id="login-btn">Entrar</button>
+                        <button class="auth-btn signup-btn" id="signup-btn">Registrar</button>
+                    </li>
+                    <li id="user-profile" class="user-profile" style="display: none;">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <div class="user-menu" id="user-menu">
+                            <a href="#" id="saved-itineraries">Meus Roteiros</a>
+                            <a href="#" id="logout-btn">Sair</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2 class="modal-title">Entrar na Conta</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Entrar</button>
+                <div class="form-footer">
+                    Não tem uma conta? <a href="#" id="show-signup">Registre-se</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-signup">&times;</span>
+            <h2 class="modal-title">Criar Conta</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Nome</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Senha</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Registrar</button>
+                <div class="form-footer">
+                    Já tem uma conta? <a href="#" id="show-login">Faça login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Roteiro de Moçambique</h1>
+            <p>Planeje seu roteiro e visualize o percurso no mapa</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div id="login-required" class="login-required">
+            <h2>Faça login para criar seu roteiro</h2>
+            <p>Para planejar e salvar seu roteiro personalizado, por favor faça login ou registre-se.</p>
+            <button class="login-required-btn" id="login-required-btn">Entrar / Registrar</button>
+        </div>
+
+        <div id="itinerary-container" style="display: none;">
+            <h2 class="section-title">Crie Seu Roteiro Personalizado</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Selecione as atividades que deseja incluir no seu roteiro e visualize o trajeto no mapa.</p>
+            
+            <div class="itinerary-customizer">
+                <div class="activities-selector">
+                    <div class="activity-category">
+                        <h3 class="category-title"><i class="fas fa-umbrella-beach"></i> Praias</h3>
+                        <div class="activity-option">
+                            <input type="checkbox" id="praia-tofo" data-duration="4" data-day="1" data-lat="-23.864" data-lng="35.537" data-title="Praia do Tofo">
+                            <div class="activity-info">
+                                <div class="activity-name">Praia do Tofo</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 4 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="praia-benguerra" data-duration="5" data-day="2" data-lat="-21.848" data-lng="35.437" data-title="Praia de Benguerra">
+                            <div class="activity-info">
+                                <div class="activity-name">Praia de Benguerra</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 5 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="praia-vilankulo" data-duration="3" data-day="3" data-lat="-22.002" data-lng="35.317" data-title="Praia de Vilankulo">
+                            <div class="activity-info">
+                                <div class="activity-name">Praia de Vilankulo</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 3 horas</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-category">
+                        <h3 class="category-title"><i class="fas fa-hiking"></i> Natureza</h3>
+                        <div class="activity-option">
+                            <input type="checkbox" id="parque-gorongosa" data-duration="6" data-day="1" data-lat="-18.683" data-lng="34.350" data-title="Parque Nacional da Gorongosa">
+                            <div class="activity-info">
+                                <div class="activity-name">Parque Nacional da Gorongosa</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 6 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="arquipelago-bazaruto" data-duration="8" data-day="2" data-lat="-21.633" data-lng="35.483" data-title="Arquipélago de Bazaruto">
+                            <div class="activity-info">
+                                <div class="activity-name">Arquipélago de Bazaruto</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 8 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="ilha-mocambique" data-duration="5" data-day="3" data-lat="-15.038" data-lng="40.737" data-title="Ilha de Moçambique">
+                            <div class="activity-info">
+                                <div class="activity-name">Ilha de Moçambique</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 5 horas</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-category">
+                        <h3 class="category-title"><i class="fas fa-landmark"></i> Cultura</h3>
+                        <div class="activity-option">
+                            <input type="checkbox" id="maputo" data-duration="3" data-day="1" data-lat="-25.968" data-lng="32.585" data-title="Cidade de Maputo">
+                            <div class="activity-info">
+                                <div class="activity-name">Cidade de Maputo</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 3 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="forte-sao-sebastiao" data-duration="2" data-day="2" data-lat="-15.038" data-lng="40.737" data-title="Forte de São Sebastião">
+                            <div class="activity-info">
+                                <div class="activity-name">Forte de São Sebastião</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 2 horas</div>
+                            </div>
+                        </div>
+                        <div class="activity-option">
+                            <input type="checkbox" id="mercado-central" data-duration="1.5" data-day="3" data-lat="-25.968" data-lng="32.575" data-title="Mercado Central de Maputo">
+                            <div class="activity-info">
+                                <div class="activity-name">Mercado Central de Maputo</div>
+                                <div class="activity-duration"><i class="far fa-clock"></i> 1.5 horas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="itinerary-preview">
+                    <h3 style="margin-bottom: 20px; color: var(--secondary-color);">Pré-visualização do Roteiro</h3>
+                    
+                    <div id="day1-preview" class="preview-day">
+                        <div class="day-header">
+                            <h4 class="day-title">Dia 1</h4>
+                            <span class="day-duration">0 horas</span>
+                        </div>
+                        <div id="day1-activities">
+                            <p style="color: #999; font-style: italic;">Nenhuma atividade selecionada ainda</p>
+                        </div>
+                    </div>
+                    
+                    <div id="day2-preview" class="preview-day">
+                        <div class="day-header">
+                            <h4 class="day-title">Dia 2</h4>
+                            <span class="day-duration">0 horas</span>
+                        </div>
+                        <div id="day2-activities">
+                            <p style="color: #999; font-style: italic;">Nenhuma atividade selecionada ainda</p>
+                        </div>
+                    </div>
+                    
+                    <div id="day3-preview" class="preview-day">
+                        <div class="day-header">
+                            <h4 class="day-title">Dia 3</h4>
+                            <span class="day-duration">0 horas</span>
+                        </div>
+                        <div id="day3-activities">
+                            <p style="color: #999; font-style: italic;">Nenhuma atividade selecionada ainda</p>
+                        </div>
+                    </div>
+
+                    <button class="save-itinerary" id="save-itinerary">Salvar Roteiro</button>
+                </div>
+            </div>
+            
+            <!-- Interactive Map Section -->
+            <section class="map-section">
+                <h2 class="section-title">Seu Roteiro no Mapa</h2>
+                <p style="text-align: center;">Visualize o percurso das atividades selecionadas com linhas conectando os pontos de cada dia.</p>
+                
+                <div class="map-container">
+                    <div id="itinerary-map"></div>
+                </div>
+                
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c;"></div>
+                        <span>Dia 1</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Dia 2</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #2ecc71;"></div>
+                        <span>Dia 3</span>
+                    </div>
+                </div>
+                
+                <div class="map-controls">
+                    <button id="view-day1" class="map-btn">Ver Dia 1</button>
+                    <button id="view-day2" class="map-btn">Ver Dia 2</button>
+                    <button id="view-day3" class="map-btn">Ver Dia 3</button>
+                    <button id="view-all" class="map-btn">Ver Tudo</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="inicio11.html">Início</a>
+                <a href="destinos.html">Destinos</a>
+                <a href="roteiros.html">Roteiros</a>
+                <a href="contato.html">Contato</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">© 2025 Viagens PALOP</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script>
+        // User authentication state
+        let currentUser = null;
+        
+        // Check if user is logged in from localStorage
+        function checkAuthState() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                updateUIForAuth(true);
+                loadUserItinerary();
+            } else {
+                updateUIForAuth(false);
+            }
+        }
+        
+        // Update UI based on authentication state
+        function updateUIForAuth(isAuthenticated) {
+            if (isAuthenticated) {
+                document.getElementById('auth-buttons').style.display = 'none';
+                document.getElementById('user-profile').style.display = 'flex';
+                document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+                document.getElementById('login-required').style.display = 'none';
+                document.getElementById('itinerary-container').style.display = 'block';
+            } else {
+                document.getElementById('auth-buttons').style.display = 'flex';
+                document.getElementById('user-profile').style.display = 'none';
+                document.getElementById('login-required').style.display = 'block';
+                document.getElementById('itinerary-container').style.display = 'none';
+            }
+        }
+        
+        // Load user's saved itinerary
+        function loadUserItinerary() {
+            if (!currentUser) return;
+            
+            const savedItinerary = localStorage.getItem(`itinerary_${currentUser.email}`);
+            if (savedItinerary) {
+                const itinerary = JSON.parse(savedItinerary);
+                
+                // Check all the checkboxes that were saved
+                itinerary.selectedActivities.forEach(activityId => {
+                    const checkbox = document.getElementById(activityId);
+                    if (checkbox) {
+                        checkbox.checked = true;
+                        checkbox.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+        }
+        
+        // Save user's itinerary
+        function saveItinerary() {
+            if (!currentUser) return;
+            
+            // Get all checked activities
+            const checkedActivities = Array.from(document.querySelectorAll('.activity-option input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.id);
+            
+            // Save to localStorage
+            const itinerary = {
+                userId: currentUser.email,
+                selectedActivities: checkedActivities,
+                savedAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem(`itinerary_${currentUser.email}`, JSON.stringify(itinerary));
+            
+            alert('Roteiro salvo com sucesso!');
+        }
+        
+        // Initialize map centered on Mozambique
+        const map = L.map('itinerary-map').setView([-18.665, 35.529], 6);
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Colors for each day
+        const dayColors = {
+            1: '#e74c3c', // Red
+            2: '#3498db', // Blue
+            3: '#2ecc71'  // Green
+        };
+        
+        // Variables to store markers and polylines
+        const dayMarkers = {
+            1: [],
+            2: [],
+            3: []
+        };
+        
+        const dayPolylines = {
+            1: null,
+            2: null,
+            3: null
+        };
+        
+        // Function to update the map based on selected activities
+        function updateMap() {
+            // Clear existing markers and polylines
+            for (let day = 1; day <= 3; day++) {
+                dayMarkers[day].forEach(marker => map.removeLayer(marker));
+                dayMarkers[day] = [];
+                
+                if (dayPolylines[day]) {
+                    map.removeLayer(dayPolylines[day]);
+                    dayPolylines[day] = null;
+                }
+            }
+            
+            // Group activities by day
+            const days = {
+                1: { activities: [], duration: 0 },
+                2: { activities: [], duration: 0 },
+                3: { activities: [], duration: 0 }
+            };
+            
+            // Get all checked activities
+            document.querySelectorAll('.activity-option input[type="checkbox"]:checked').forEach(checkbox => {
+                const day = parseInt(checkbox.dataset.day);
+                const duration = parseFloat(checkbox.dataset.duration);
+                const lat = parseFloat(checkbox.dataset.lat);
+                const lng = parseFloat(checkbox.dataset.lng);
+                const title = checkbox.dataset.title;
+                
+                days[day].activities.push({
+                    lat: lat,
+                    lng: lng,
+                    title: title,
+                    duration: duration
+                });
+                
+                days[day].duration += duration;
+            });
+            
+            // Add markers and polylines for each day
+            for (let day = 1; day <= 3; day++) {
+                if (days[day].activities.length > 0) {
+                    const coordinates = days[day].activities.map(activity => {
+                        return [activity.lat, activity.lng];
+                    });
+                    
+                    // Create polyline connecting all points for the day
+                    dayPolylines[day] = L.polyline(coordinates, {
+                        color: dayColors[day],
+                        weight: 4,
+                        opacity: 0.7,
+                        dashArray: '5, 5'
+                    }).addTo(map);
+                    
+                    // Add markers for each activity
+                    days[day].activities.forEach((activity, index) => {
+                        const isFirst = index === 0;
+                        const isLast = index === days[day].activities.length - 1;
+                        
+                        let icon;
+                        if (isFirst || isLast) {
+                            // Custom icon for start/end points
+                            icon = L.divIcon({
+                                className: 'day-marker',
+                                html: `<div style="background-color: ${dayColors[day]}; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold;">${isFirst ? 'I' : 'F'}</div>`,
+                                iconSize: [24, 24],
+                                iconAnchor: [12, 12]
+                            });
+                        } else {
+                            // Default marker for intermediate points
+                            icon = L.divIcon({
+                                className: 'day-marker',
+                                html: `<div style="background-color: ${dayColors[day]}; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;"></div>`,
+                                iconSize: [20, 20],
+                                iconAnchor: [10, 10]
+                            });
+                        }
+                        
+                        const marker = L.marker([activity.lat, activity.lng], {
+                            icon: icon
+                        }).addTo(map).bindPopup(`<b>Dia ${day}</b><br>${activity.title}`);
+                        
+                        dayMarkers[day].push(marker);
+                    });
+                }
+            }
+            
+            // Update day buttons
+            updateDayButtons(days);
+            
+            // Fit map to show all polylines if "View All" is active
+            if (document.getElementById('view-all').classList.contains('active')) {
+                showAllOnMap();
+            }
+        }
+        
+        // Function to update day buttons state
+        function updateDayButtons(days) {
+            for (let day = 1; day <= 3; day++) {
+                const btn = document.getElementById(`view-day${day}`);
+                if (days[day].activities.length > 0) {
+                    btn.disabled = false;
+                    btn.style.opacity = 1;
+                    btn.style.cursor = 'pointer';
+                } else {
+                    btn.disabled = true;
+                    btn.style.opacity = 0.5;
+                    btn.style.cursor = 'not-allowed';
+                }
+            }
+        }
+        
+        // Function to show activities for a specific day
+        function showDayOnMap(day) {
+            // Reset all buttons
+            document.querySelectorAll('.map-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Highlight active button
+            event.target.classList.add('active');
+            
+            // Hide all polylines and markers first
+            for (let d = 1; d <= 3; d++) {
+                if (dayPolylines[d]) {
+                    map.removeLayer(dayPolylines[d]);
+                }
+                dayMarkers[d].forEach(marker => {
+                    map.removeLayer(marker);
+                });
+            }
+            
+            // Show only selected day's polyline and markers
+            if (dayPolylines[day]) {
+                dayPolylines[day].addTo(map);
+                
+                // Make the polyline more prominent
+                dayPolylines[day].setStyle({
+                    weight: 6,
+                    opacity: 1,
+                    dashArray: null
+                });
+            }
+            
+            dayMarkers[day].forEach(marker => {
+                marker.addTo(map);
+            });
+            
+            // Fit map to the day's polyline
+            if (dayPolylines[day]) {
+                map.fitBounds(dayPolylines[day].getBounds());
+            }
+        }
+        
+        // Function to show all activities
+        function showAllOnMap() {
+            // Reset all buttons
+            document.querySelectorAll('.map-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Highlight "View All" button
+            event.target.classList.add('active');
+            
+            // Show all polylines and markers with default styles
+            for (let day = 1; day <= 3; day++) {
+                if (dayPolylines[day]) {
+                    dayPolylines[day].addTo(map);
+                    dayPolylines[day].setStyle({
+                        weight: 4,
+                        opacity: 0.7,
+                        dashArray: '5, 5'
+                    });
+                }
+                
+                dayMarkers[day].forEach(marker => {
+                    marker.addTo(map);
+                });
+            }
+            
+            // Fit map to show all polylines
+            const allPolylines = Object.values(dayPolylines).filter(p => p !== null);
+            if (allPolylines.length > 0) {
+                const group = new L.featureGroup(allPolylines);
+                map.fitBounds(group.getBounds());
+            }
+        }
+        
+        // Update itinerary preview and map when activities are selected/deselected
+        document.querySelectorAll('.activity-option input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const day = this.dataset.day;
+                const duration = parseFloat(this.dataset.duration);
+                const name = this.id.replace(/-/g, ' ');
+                const dayElement = document.getElementById(`day${day}-preview`);
+                const activitiesElement = document.getElementById(`day${day}-activities`);
+                const durationElement = dayElement.querySelector('.day-duration');
+                
+                if (this.checked) {
+                    // Add to preview
+                    if (activitiesElement.querySelector('p')) {
+                        activitiesElement.innerHTML = '';
+                    }
+                    
+                    const activityElement = document.createElement('div');
+                    activityElement.className = 'preview-activity';
+                    activityElement.innerHTML = `
+                        <div class="activity-time">${duration}h</div>
+                        <div class="activity-details">
+                            <div class="activity-name">${name}</div>
+                        </div>
+                    `;
+                    activitiesElement.appendChild(activityElement);
+                    
+                    // Update duration
+                    const currentDuration = parseFloat(durationElement.textContent);
+                    durationElement.textContent = `${currentDuration + duration} horas`;
+                } else {
+                    // Remove from preview
+                    const activities = activitiesElement.querySelectorAll('.preview-activity');
+                    let found = false;
+                    
+                    activities.forEach(activity => {
+                        if (activity.querySelector('.activity-name').textContent === name) {
+                            activitiesElement.removeChild(activity);
+                            found = true;
+                        }
+                    });
+                    
+                    // Update duration
+                    const currentDuration = parseFloat(durationElement.textContent);
+                    durationElement.textContent = `${currentDuration - duration} horas`;
+                    
+                    // Show placeholder if no activities left
+                    if (activitiesElement.children.length === 0) {
+                        activitiesElement.innerHTML = '<p style="color: #999; font-style: italic;">Nenhuma atividade selecionada ainda</p>';
+                    }
+                }
+                
+                // Update the map
+                updateMap();
+            });
+        });
+        
+        // Day buttons event listeners
+        document.getElementById('view-day1').addEventListener('click', (e) => showDayOnMap(1, e));
+        document.getElementById('view-day2').addEventListener('click', (e) => showDayOnMap(2, e));
+        document.getElementById('view-day3').addEventListener('click', (e) => showDayOnMap(3, e));
+        document.getElementById('view-all').addEventListener('click', (e) => showAllOnMap(e));
+        
+        // Initialize with all buttons disabled
+        updateDayButtons({1: {activities: []}, 2: {activities: []}, 3: {activities: []}});
+        
+        // Auth modal functionality
+        document.getElementById('login-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.add('show');
+        });
+        
+        document.getElementById('signup-btn').addEventListener('click', () => {
+            document.getElementById('signup-modal').classList.add('show');
+        });
+        
+        document.getElementById('login-required-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.add('show');
+        });
+        
+        document.getElementById('close-login').addEventListener('click', () => {
+            document.getElementById('login-modal').classList.remove('show');
+        });
+        
+        document.getElementById('close-signup').addEventListener('click', () => {
+            document.getElementById('signup-modal').classList.remove('show');
+        });
+        
+        document.getElementById('show-signup').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login-modal').classList.remove('show');
+            document.getElementById('signup-modal').classList.add('show');
+        });
+        
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('signup-modal').classList.remove('show');
+            document.getElementById('login-modal').classList.add('show');
+        });
+        
+        // Login form submission
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // In a real app, you would validate with a server
+            // For demo purposes, we'll check if the user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUIForAuth(true);
+                document.getElementById('login-modal').classList.remove('show');
+                loadUserItinerary();
+            } else {
+                alert('Email ou senha incorretos');
+            }
+        });
+        
+        // Signup form submission
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            
+            // Validate inputs
+            if (!name || !email || !password) {
+                alert('Por favor, preencha todos os campos');
+                return;
+            }
+            
+            // In a real app, you would validate email format, password strength, etc.
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userExists = users.some(u => u.email === email);
+            
+            if (userExists) {
+                alert('Já existe uma conta com este email');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name: name,
+                email: email,
+                password: password
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Log the user in
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateUIForAuth(true);
+            document.getElementById('signup-modal').classList.remove('show');
+        });
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUIForAuth(false);
+        });
+        
+        // Toggle user menu
+        document.getElementById('user-profile').addEventListener('click', () => {
+            document.getElementById('user-menu').classList.toggle('show');
+        });
+        
+        // Save itinerary button
+        document.getElementById('save-itinerary').addEventListener('click', saveItinerary);
+        
+        // View saved itineraries
+        document.getElementById('saved-itineraries').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Você será redirecionado para a página de roteiros salvos.');
+            // In a real app, you would navigate to a saved itineraries page
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('login-modal')) {
+                document.getElementById('login-modal').classList.remove('show');
+            }
+            if (e.target === document.getElementById('signup-modal')) {
+                document.getElementById('signup-modal').classList.remove('show');
+            }
+        });
+        
+        // Check auth state when page loads
+        document.addEventListener('DOMContentLoaded', checkAuthState);
+    </script>
+</body>
+</html>
